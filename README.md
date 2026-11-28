@@ -1,4 +1,4 @@
-# <img src="docs/images/readme-icon.png" width="42" height="42" alt=""> MicaKoma
+# <img src="docs/images/readme-portrait.png" width="42" height="42" alt=""> MicaKoma
 
 Windows 11 x64 的本機漫畫閱讀器。把存放漫畫的上層資料夾加入書庫，點封面就能從上次的位置繼續讀。圖片、分冊與 PDF 可以留在原來的目錄裡。
 

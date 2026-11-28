@@ -8,7 +8,7 @@ Windows 11 x64 的本機漫畫閱讀器。把存放漫畫的上層資料夾加�
 
 ## 開始閱讀
 
-1. 在 Releases 的 **Assets** 下載名稱含有「win-x64」的 ZIP，完整解壓縮，開啟 **MicaKoma.exe**。可攜版已內含 .NET 桌面執行環境。
+1. 在 Releases 的 **Assets** 下載名稱含有「win-x64」的 ZIP，完整解壓縮，開啟 **MicaKoma.exe**。可攜版將 .NET 與閱讀元件封裝在同一個 EXE。首次啟動會解開必要的原生元件。
 2. 點 **新增資料夾**，選取作品的上層目錄，例如「全部漫畫」。MicaKoma 會替每部作品建立封面卡片。
 3. 點封面開始閱讀。預設為直向瀑布流、整頁高度。移到畫面下緣，將滾輪選單設為 **6 格／頁**，從頁首滾六格就會對齊下一頁。也可以選自動或固定 1～12 格。
 4. 按 **Esc** 返回書架。下次點同一張封面會回到上次讀的頁碼。
@@ -52,7 +52,7 @@ dotnet run --project src/MicaKoma/MicaKoma.csproj -c Release
 建置自含版：
 
 ~~~powershell
-dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -r win-x64 --self-contained true -o dist/MicaKoma
+dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -p:PublishProfile=Portable -o dist/MicaKoma-portable
 ~~~
 
 ## 授權

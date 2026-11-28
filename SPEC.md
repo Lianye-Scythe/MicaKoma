@@ -4,7 +4,7 @@ Windows x64 本機漫畫閱讀器。書架以作品封面為入口，預設採�
 
 ## 開始閱讀
 
-1. 開啟 `解壓縮後的 MicaKoma.exe`。自含版已附 .NET 桌面執行階段，搬移時請保留整個資料夾。從舊版升級可直接沿用書庫與進度。
+1. 解壓縮後，開啟資料夾第一層的 `MicaKoma.exe`。自含版已附 .NET 桌面執行階段，搬移時請保留整個資料夾。從舊版升級可直接沿用書庫與進度。
 2. 點「新增資料夾」，選取像「全部漫畫」這樣存放多部作品的上層資料夾。可加入多個位置。
 3. 點作品封面開始閱讀。下一次點同一張封面會回到上次閱讀的頁碼。側欄「閱讀中」列出書架上已開始、尚未讀完的作品。
 4. 想單獨看某一卷時，可點封面右上角的資料夾圖示瀏覽分冊。閱讀器上方的章節選單也能直接跳轉。
@@ -60,7 +60,7 @@ SQLite 書庫索引與頁碼進度儲存在 `%LOCALAPPDATA%/MicaKoma/library.db`
 發行版使用 .NET 10 LTS，SDK 10.0.404，內含 .NET 與 Windows Desktop Runtime 10.0.15（2026-11-27 核對）。NuGet 直接套件與需要覆寫的間接相依版本集中在 `Directory.Packages.props`。使用 Windows 與 .NET 10 SDK，在專案目錄執行以下命令。
 
 ```powershell
-dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -r win-x64 --self-contained true -o dist/MicaKoma
+dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -p:PublishProfile=Portable -o dist/MicaKoma-portable
 ```
 
 專案使用 WPF-UI、CommunityToolkit.Mvvm、Microsoft.Data.Sqlite 與 PDFtoImage。Windows Imaging Component 經由 WPF 負責一般圖片的尺寸查詢與縮放解碼。WebP 使用 SkiaSharp，PDF 使用 PDFium。書架與進度儲存在本機。

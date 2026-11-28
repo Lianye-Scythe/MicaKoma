@@ -11,6 +11,13 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Publish Windows x64
-        run: dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -r win-x64 --self-contained true -o dist/MicaKoma
+        run: dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -p:PublishProfile=Portable -o dist/MicaKoma-portable
+      - name: Check portable layout
+        shell: pwsh
+        run: |
+          $entries = Get-ChildItem dist/MicaKoma-portable -Force | Select-Object -ExpandProperty Name
+          if (Compare-Object @('MicaKoma.exe', 'LICENSE', 'third-party') $entries) {
+            throw "Unexpected portable package layout: $entries"
+          }
       - name: Verify wheel alignment
         run: dotnet run --project tests/ReaderSmoke -c Release

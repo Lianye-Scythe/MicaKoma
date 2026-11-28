@@ -81,7 +81,7 @@
                     </StackPanel>
                   </Button>
                   <ui:Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5" Padding="5"
-                      Icon="{ui:SymbolIcon FolderOpen24}" ToolTip="瀏覽分冊" AutomationProperties.Name="瀏覽分冊"
+                      Icon="{ui:SymbolIcon FolderOpen24}" Content="{Binding PartsLabel}" ToolTip="瀏覽分冊" AutomationProperties.Name="瀏覽分冊"
                       Visibility="{Binding HasParts,Converter={StaticResource BoolVisibility}}"
                       Command="{Binding DataContext.BrowseCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
                   </Grid>

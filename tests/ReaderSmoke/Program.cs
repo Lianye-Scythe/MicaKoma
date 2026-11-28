@@ -20,6 +20,7 @@ internal static class Program
             ShowInTaskbar = false, ShowActivated = false
         };
         var fixture = Directory.CreateTempSubdirectory("micakoma-test-");
+        Environment.SetEnvironmentVariable("MICAKOMA_DATA_DIR", Path.Combine(fixture.FullName, "state"));
         int result = 0;
         window.Loaded += async (_, _) =>
         {
@@ -30,6 +31,7 @@ internal static class Program
                 png.Frames.Add(BitmapFrame.Create(BitmapSource.Create(4, 8, 96, 96,
                     PixelFormats.Bgra32, null, new byte[128], 16)));
                 using (var file = File.Create(path)) png.Save(file);
+                await MixedVolumes.Verify(fixture.FullName, path);
                 var book = new Book { Root = fixture.FullName, Key = path, Title = "Fixture", Sources = [path], Progress = 49 };
                 var pages = Enumerable.Range(0, 100).Select(_ => new ComicPage(path, 0, 4, 8, "Chapter")).ToList();
                 reader.Open(book, pages, 0, true);
@@ -73,8 +75,8 @@ internal static class Program
             }
         };
         app.Run(window);
-        File.Delete(Path.Combine(fixture.FullName, "page.png"));
-        fixture.Delete();
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        fixture.Delete(recursive: true);
         return result;
     }
 }

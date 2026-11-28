@@ -18,8 +18,9 @@ internal sealed partial class LibraryViewModel : ObservableObject
     private string? rootFilter;
     private bool ongoing;
     private List<Book>? parts;
-    private readonly Stack<(string Heading, List<Book>? Parts)> trail = new();
+    private readonly Stack<(string Heading, List<Book>? Parts, Book Parent)> trail = new();
     private int navigationVersion;
+    private Book[] activeParents = [];
     public bool InParts => trail.Count > 0;
     private readonly CancellationTokenSource lifetime = new();
     [ObservableProperty] private List<RootFolder> roots = [];
@@ -76,7 +77,9 @@ internal sealed partial class LibraryViewModel : ObservableObject
         Refresh();
     }
     [RelayCommand(CanExecute = nameof(Available))]
-    private async Task BrowseAsync(Book book)
+    private Task BrowseAsync(Book book) => ShowPartsAsync(book, lifetime.Token);
+
+    private async Task ShowPartsAsync(Book book, CancellationToken token)
     {
         if (!book.HasParts) return;
         int version = ++navigationVersion;
@@ -86,12 +89,13 @@ internal sealed partial class LibraryViewModel : ObservableObject
         {
             var children = await Task.Run(() =>
             {
-                var children = new LibraryScanner().Scan(book.Key, lifetime.Token, parts: true);
+                var children = new LibraryScanner().Scan(book.Key, token, parts: true, splitMixed: book.ChooseVolume);
                 store.RestoreProgress(children);
                 return children;
-            }, lifetime.Token);
+            }, token);
+            token.ThrowIfCancellationRequested();
             if (version != navigationVersion) return;
-            trail.Push((Heading, parts));
+            trail.Push((Heading, parts, book));
             parts = children;
             Heading = book.Title;
             Search = "";
@@ -103,6 +107,40 @@ internal sealed partial class LibraryViewModel : ObservableObject
         catch (OperationCanceledException) { }
         finally { Busy = false; if (Activity == "正在讀取分冊…") Activity = ""; }
     }
+    public async Task<Book?> ResolveCoverAsync(Book book, CancellationToken token)
+    {
+        if (!book.ChooseVolume) return book;
+        var selected = await Task.Run(() =>
+        {
+            if (store.LastVolume(book.Key) is not string saved) return null;
+            bool local = saved.EndsWith("|images", StringComparison.Ordinal);
+            string path = local ? saved[..^7] : saved;
+            bool pdf = !local && ComicPage.IsPdf(path) && File.Exists(path);
+            if (!pdf && !Directory.Exists(path)) return null;
+            string prefix = Path.EndsInDirectorySeparator(path) ? path : path + Path.DirectorySeparatorChar;
+            var sources = book.Sources.Where(file => local
+                ? !ComicPage.IsPdf(file) && StringComparer.OrdinalIgnoreCase.Equals(Path.GetDirectoryName(file), path)
+                : pdf ? StringComparer.OrdinalIgnoreCase.Equals(file, path)
+                : file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToArray();
+            if (sources.Length == 0) return null;
+            var part = new Book { Root = book.Key, Key = path, Title = local ? "本層圖片" : Path.GetFileName(path),
+                Sources = sources, LocalImages = local, Total = sources.Any(ComicPage.IsPdf) ? 0 : sources.Length };
+            if (part.ChooseVolume) return null;
+            store.RestoreProgress([part]);
+            return part;
+        }, token);
+        token.ThrowIfCancellationRequested();
+        if (selected == null) await ShowPartsAsync(book, token);
+        return selected;
+    }
+
+    public void RememberSelection(Book clicked, Book selected)
+    {
+        activeParents = trail.Select(entry => entry.Parent).Append(clicked).Where(b => b.ChooseVolume).ToArray();
+        foreach (var parent in activeParents)
+            store.RememberVolume(parent.Key, selected.ProgressKey);
+    }
+
     private bool Available() => !Busy;
     [RelayCommand(CanExecute = nameof(Available))]
     private async Task AddAsync()
@@ -146,6 +184,12 @@ internal sealed partial class LibraryViewModel : ObservableObject
         // A background rescan may have replaced the row while its reader was open.
         var indexed = books.Find(b => b.ProgressKey.Equals(book.ProgressKey, StringComparison.OrdinalIgnoreCase));
         if (indexed != null && indexed != book) { indexed.Progress = book.Progress; indexed.Total = book.Total; }
+        foreach (var parent in activeParents)
+        {
+            parent.Progress = book.Progress;
+            parent.Total = book.Total;
+        }
+        activeParents = [];
         if (ongoing && parts == null) Refresh();
     }
 }

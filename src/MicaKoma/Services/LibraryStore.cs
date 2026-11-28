@@ -22,9 +22,19 @@ internal sealed class LibraryStore
             CREATE TABLE IF NOT EXISTS books(root TEXT COLLATE NOCASE, id TEXT COLLATE NOCASE, title TEXT,
                 sources TEXT, thumbnail TEXT, PRIMARY KEY(root,id));
             CREATE TABLE IF NOT EXISTS progress(id TEXT PRIMARY KEY COLLATE NOCASE, page INTEGER, total INTEGER);
+            CREATE TABLE IF NOT EXISTS volume_choices(parent TEXT PRIMARY KEY COLLATE NOCASE, child TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS reader_settings(name TEXT PRIMARY KEY, value INTEGER NOT NULL);
             """;
         cmd.ExecuteNonQuery();
+        using var migration = db.BeginTransaction();
+        cmd.Transaction = migration;
+        cmd.CommandText = "SELECT count(*) FROM pragma_table_info('books') WHERE name='layout'";
+        if ((long)cmd.ExecuteScalar()! == 0)
+        {
+            cmd.CommandText = "ALTER TABLE books ADD COLUMN layout INTEGER";
+            cmd.ExecuteNonQuery();
+        }
+        migration.Commit();
     }
 
     private SqliteConnection Open()
@@ -71,10 +81,12 @@ internal sealed class LibraryStore
         cmd.CommandText = "INSERT OR IGNORE INTO roots VALUES($r); DELETE FROM books WHERE root=$r";
         cmd.Parameters.AddWithValue("$r", root);
         cmd.ExecuteNonQuery();
-        cmd.CommandText = "INSERT INTO books VALUES($r,$id,$t,$s,$c)";
+        cmd.CommandText = "INSERT INTO books(root,id,title,sources,thumbnail,layout) VALUES($r,$id,$t,$s,$c,$layout)";
         foreach (var name in new[] { "$id", "$t", "$s", "$c" }) cmd.Parameters.Add(name, SqliteType.Text);
+        cmd.Parameters.Add("$layout", SqliteType.Integer);
         foreach (var book in books)
         {
+            cmd.Parameters["$layout"].Value = (int)book.Layout;
             cmd.Parameters["$id"].Value = book.Key;
             cmd.Parameters["$t"].Value = book.Title;
             cmd.Parameters["$s"].Value = JsonSerializer.Serialize(book.Sources);
@@ -89,20 +101,41 @@ internal sealed class LibraryStore
         using var db = Open();
         using var cmd = db.CreateCommand();
         cmd.CommandText = """
-            SELECT root,b.id,title,sources,thumbnail,coalesce(page,0),coalesce(total,0)
-            FROM books b LEFT JOIN progress p ON b.id=p.id
+            SELECT root,b.id,title,sources,thumbnail,coalesce(page,0),coalesce(total,0),layout
+            FROM books b LEFT JOIN volume_choices v ON v.parent=b.id AND (layout IS NULL OR layout=$mixed)
+            LEFT JOIN progress p ON p.id=CASE WHEN layout=$mixed THEN v.child ELSE coalesce(v.child,b.id) END
             """;
+        cmd.Parameters.AddWithValue("$mixed", (int)Book.PartLayout.Mixed);
         using var rows = cmd.ExecuteReader();
         var result = new List<Book>();
         while (rows.Read())
         {
             var sources = JsonSerializer.Deserialize<string[]>(rows.GetString(3))!;
             result.Add(new Book { Root = rows.GetString(0), Key = rows.GetString(1), Title = rows.GetString(2),
-                Sources = sources, Thumbnail = rows.IsDBNull(4) ? null : rows.GetString(4), Progress = rows.GetInt32(5),
+                StoredLayout = rows.IsDBNull(7) ? null : (Book.PartLayout)rows.GetInt32(7), Sources = sources, Thumbnail = rows.IsDBNull(4) ? null : rows.GetString(4), Progress = rows.GetInt32(5),
                 Total = rows.GetInt32(6) is > 0 and var saved ? saved : sources.Any(ComicPage.IsPdf) ? 0 : sources.Length });
         }
         result.Sort((a,b) => NaturalOrder.Instance.Compare(a.Title,b.Title));
         return result;
+    }
+
+    public string? LastVolume(string parent)
+    {
+        using var db = Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT child FROM volume_choices WHERE parent=$parent";
+        cmd.Parameters.AddWithValue("$parent", parent);
+        return cmd.ExecuteScalar() as string;
+    }
+
+    public void RememberVolume(string parent, string child)
+    {
+        using var db = Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "INSERT OR REPLACE INTO volume_choices VALUES($parent,$child)";
+        cmd.Parameters.AddWithValue("$parent", parent);
+        cmd.Parameters.AddWithValue("$child", child);
+        cmd.ExecuteNonQuery();
     }
 
     public void Save(string key, int page, int total)

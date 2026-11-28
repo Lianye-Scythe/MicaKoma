@@ -49,7 +49,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private async void BookClick(object sender, RoutedEventArgs e)
     {
-        if (((FrameworkElement)sender).DataContext is not Book book || opening != null) return;
+        if (((FrameworkElement)sender).DataContext is not Book book || opening != null || library.Busy) return;
         using var cts = new CancellationTokenSource();
         opening = cts;
         Opening.Visibility = Visibility.Visible;
@@ -58,6 +58,11 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         bool shown = false;
         try
         {
+            var clicked = book;
+            var selected = await library.ResolveCoverAsync(clicked, cts.Token);
+            cts.Token.ThrowIfCancellationRequested();
+            if (selected == null) return;
+            book = selected;
             await Task.Run(() => PageLoader.Index(book, cts.Token, (batch, skipped, done) =>
                 Dispatcher.Invoke(() =>
                 {
@@ -79,6 +84,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                         Reader.UpdateLayout();
                         Reader.Open(book, initial, skipped, done);
                         shown = true;
+                        library.RememberSelection(clicked, book);
                     }
                     else
                     {

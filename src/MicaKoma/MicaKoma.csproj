@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>1.2.12</Version>
+    <Version>1.2.13</Version>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
     <UseWPF>true</UseWPF>
@@ -19,6 +19,7 @@
     <PackageReference Include="PDFtoImage" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="ReaderSmoke" />
     <Resource Include="Assets/MicaKoma.ico" />
     <Content Include="../../LICENSE" Link="LICENSE" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../third-party/**/*" Link="third-party/%(RecursiveDir)%(Filename)%(Extension)" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" />

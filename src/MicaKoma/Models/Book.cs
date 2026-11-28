@@ -11,9 +11,34 @@ public sealed partial class Book : ObservableObject
     public string? Thumbnail { get; init; }
     public bool LocalImages { get; init; }
     public string ProgressKey => LocalImages ? Key + "|images" : Key;
-    // The scanner emits loose images first, then all child folders and PDFs.
-    public bool HasParts => Sources.Length > 0 && !StringComparer.OrdinalIgnoreCase.Equals(Sources[^1], Key) &&
-        (ComicPage.IsPdf(Sources[^1]) || !StringComparer.OrdinalIgnoreCase.Equals(System.IO.Path.GetDirectoryName(Sources[^1]), Key));
+    internal enum PartLayout { Single, Browsable, Mixed }
+    private PartLayout? layout;
+    internal PartLayout? StoredLayout { init => layout = value; }
+    internal PartLayout Layout => layout ??= InspectSources();
+    public bool HasParts => Layout != PartLayout.Single;
+    public bool ChooseVolume => Layout == PartLayout.Mixed;
+
+    public string? PartsLabel => ChooseVolume ? "選冊" : null;
+
+    private PartLayout InspectSources()
+    {
+        if (LocalImages) return PartLayout.Single;
+        bool nested = false, directPdf = false, nestedImages = false;
+        foreach (var file in Sources)
+        {
+            if (StringComparer.OrdinalIgnoreCase.Equals(file, Key)) continue;
+            bool pdf = ComicPage.IsPdf(file);
+            if (StringComparer.OrdinalIgnoreCase.Equals(Path.GetDirectoryName(file), Key))
+                directPdf |= pdf;
+            else
+            {
+                nested = true;
+                nestedImages |= !pdf;
+            }
+            if (directPdf && nestedImages) return PartLayout.Mixed;
+        }
+        return nested || directPdf ? PartLayout.Browsable : PartLayout.Single;
+    }
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Status))] private int progress;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Status))] private int total;
     public string Status => Progress > 0 ? Total > 0 ? $"{Progress} / {Total}" : $"第 {Progress} 頁" :

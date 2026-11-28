@@ -32,10 +32,12 @@ internal sealed class LibraryScanner
             entries.Where(e => e is DirectoryInfo || ComicPage.IsPdf(e.Name)).Select(e => e.FullName).ToArray());
     }
 
-    public List<Book> Scan(string root, CancellationToken token, bool parts = false)
+    public List<Book> Scan(string root, CancellationToken token, bool parts = false, bool splitMixed = false)
     {
         var books = new List<Book>();
         var (loose, entries) = List(root);
+        if (splitMixed && Jacket(loose, entries) is string coverFile)
+            loose = loose.Where(file => file != coverFile).ToArray();
         if (loose.Length > 0)
         {
             // Browsing a directory exposes every loose image, even a presumed jacket.
@@ -44,7 +46,7 @@ internal sealed class LibraryScanner
         foreach (var entry in entries)
         {
             token.ThrowIfCancellationRequested();
-            if (File.Exists(entry)) { Add(entry, Path.GetFileNameWithoutExtension(entry), [entry], entry); continue; }
+            if (File.Exists(entry)) { Add(entry, splitMixed ? Path.GetFileName(entry) : Path.GetFileNameWithoutExtension(entry), [entry], entry); continue; }
             var sources = new List<string>();
             string? cover = null;
             Visit(entry);

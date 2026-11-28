@@ -1,3 +1,5 @@
+<img align="right" src="docs/images/micakoma-portrait.png" width="96" height="96" alt="MicaKoma 的紫髮星星髮夾頭像">
+
 # MicaKoma
 
 Windows 11 x64 的本機漫畫閱讀器。把存放漫畫的上層資料夾加入書庫，點封面就能從上次的位置繼續讀。圖片、分冊與 PDF 可以留在原來的目錄裡。

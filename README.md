@@ -55,6 +55,10 @@ dotnet run --project src/MicaKoma/MicaKoma.csproj -c Release
 dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -p:PublishProfile=Portable -o dist/MicaKoma-portable
 ~~~
 
+## 關於與更新
+
+書架左下角可查看版本、作者、GitHub 專案與離線授權文件。按「立即檢查更新」查詢最新正式版，也可開啟「啟動時檢查更新」。啟動檢查預設關閉，開啟後每天最多自動查詢一次，找到新版時會在側欄提示。
+
 ## 授權
 
 MicaKoma 採用 [MIT](LICENSE)。隨程式散布的元件各自適用其原授權，詳見[第三方授權](third-party/README.md)。

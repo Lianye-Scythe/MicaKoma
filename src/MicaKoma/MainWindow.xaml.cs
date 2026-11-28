@@ -14,6 +14,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 {
     private readonly LibraryStore store = new();
     private readonly LibraryViewModel library;
+    private readonly ViewModels.UpdateViewModel updates;
     private readonly DispatcherTimer save = new() { Interval = TimeSpan.FromMilliseconds(600) };
     private Task pendingSave = Task.CompletedTask;
     private CancellationTokenSource? opening;
@@ -28,6 +29,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     {
         InitializeComponent();
         SystemThemeWatcher.Watch(this);
+        updates = new(store);
+        AboutButton.SetBinding(ContentControl.ContentProperty, new System.Windows.Data.Binding(nameof(updates.SidebarLabel)) { Source = updates });
+        ContentRendered += async (_, _) => await updates.CheckAsync(automatic: true);
         DataContext = library = new LibraryViewModel(store);
         Reader.WheelSetting = store.LoadWheelSteps();
         Reader.WheelSettingChanged += value =>
@@ -44,6 +48,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         };
         save.Tick += async (_, _) => await AutosaveAsync();
     }
+    private void ShowAbout(object sender, RoutedEventArgs e) =>
+        new Views.AboutWindow(updates) { Owner = this }.ShowDialog();
+
     private void WallSize(object sender, SizeChangedEventArgs e) =>
         library?.SetColumns(Math.Max(1, (int)((e.NewSize.Width - 20) / 154)));
 

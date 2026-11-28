@@ -23,6 +23,9 @@ internal sealed class LibraryStore
                 sources TEXT, thumbnail TEXT, PRIMARY KEY(root,id));
             CREATE TABLE IF NOT EXISTS progress(id TEXT PRIMARY KEY COLLATE NOCASE, page INTEGER, total INTEGER);
             CREATE TABLE IF NOT EXISTS volume_choices(parent TEXT PRIMARY KEY COLLATE NOCASE, child TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS update_settings(id INTEGER PRIMARY KEY CHECK(id=1),
+                enabled INTEGER NOT NULL DEFAULT 0, checked_day INTEGER, latest TEXT);
+            INSERT OR IGNORE INTO update_settings(id) VALUES(1);
             CREATE TABLE IF NOT EXISTS reader_settings(name TEXT PRIMARY KEY, value INTEGER NOT NULL);
             """;
         cmd.ExecuteNonQuery();
@@ -42,6 +45,34 @@ internal sealed class LibraryStore
         var db = new SqliteConnection(connectionString);
         db.Open();
         return db;
+    }
+
+    public (bool Enabled, string? Latest) LoadUpdateSettings()
+    {
+        using var db = Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT enabled,latest FROM update_settings WHERE id=1";
+        using var row = cmd.ExecuteReader();
+        row.Read();
+        return (row.GetBoolean(0), row.IsDBNull(1) ? null : row.GetString(1));
+    }
+
+    public void SetAutomaticUpdates(bool enabled) =>
+        WriteUpdateSetting("UPDATE update_settings SET enabled=$v WHERE id=1", enabled);
+
+    public void CacheRelease(string version) =>
+        WriteUpdateSetting("UPDATE update_settings SET latest=$v WHERE id=1", version);
+
+    public bool ClaimStartupCheck(int day) =>
+        WriteUpdateSetting("UPDATE update_settings SET checked_day=$v WHERE id=1 AND enabled=1 AND checked_day IS NOT $v", day) == 1;
+
+    private int WriteUpdateSetting(string sql, object value)
+    {
+        using var db = Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = sql;
+        cmd.Parameters.AddWithValue("$v", value);
+        return cmd.ExecuteNonQuery();
     }
 
     public int LoadWheelSteps()

@@ -1,0 +1,106 @@
+<ui:FluentWindow x:Class="MicaKoma.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:MicaKoma.Views" Title="MicaKoma" Width="1150" Height="780" MinWidth="760" MinHeight="520"
+    WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True" WindowBackdropType="Mica"
+    PreviewKeyDown="WindowKey" Closing="WindowClosing">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <ui:TitleBar x:Name="Titlebar" Title="MicaKoma"/>
+    <Grid Grid.Row="1" x:Name="Shelf">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="192"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="14,26,12,16">
+          <TextBlock Text="漫畫庫" FontSize="18" FontWeight="SemiBold" Margin="10,0,0,20"/>
+          <ui:Button Content="全部漫畫" Icon="{ui:SymbolIcon Library24}" Appearance="Transparent" Command="{Binding ShowAllCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,0,0,6"/>
+          <ui:Button Content="閱讀中" Icon="{ui:SymbolIcon BookOpen24}" Appearance="Transparent" Command="{Binding ShowOngoingCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"/>
+          <TextBlock Text="資料夾" Margin="10,32,0,8" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+          <ItemsControl ItemsSource="{Binding Roots}">
+            <ItemsControl.ItemTemplate><DataTemplate>
+              <ui:Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" ToolTip="{Binding Path}" Appearance="Transparent"
+                  Command="{Binding DataContext.SelectRootCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Path}">
+                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+              </ui:Button>
+            </DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ui:Button Content="新增資料夾" Icon="{ui:SymbolIcon Add24}" Appearance="Transparent" Command="{Binding AddCommand}" Margin="0,6,0,0"/>
+        </StackPanel>
+      </ScrollViewer>
+      <Border Grid.Column="1" Background="{DynamicResource LayerFillColorDefaultBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1,1,0,0" CornerRadius="8,0,0,0">
+        <Grid Margin="24,18,20,12">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <ui:Button ToolTip="上一層" AutomationProperties.Name="上一層" Icon="{ui:SymbolIcon ArrowLeft24}" Appearance="Transparent" Padding="4" Margin="0,0,6,0"
+                Command="{Binding UpCommand}" Visibility="{Binding InParts,Converter={StaticResource BoolVisibility}}"/>
+            <ui:Button Content="書架" Appearance="Transparent" Command="{Binding ShowAllCommand}" Padding="0,3"/>
+            <TextBlock Text="  ›  " VerticalAlignment="Center"/><TextBlock Text="{Binding Heading}" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Grid Grid.Row="1" Margin="0,12,0,20">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="{Binding Heading}" FontSize="27" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Text="{Binding CountLabel}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="1,3"/>
+            </StackPanel>
+            <ui:TextBox Grid.Column="1" Width="160" VerticalAlignment="Center" PlaceholderText="搜尋作品" AutomationProperties.Name="搜尋作品" Text="{Binding Search,UpdateSourceTrigger=PropertyChanged}"/>
+            <ui:Button Grid.Column="2" VerticalAlignment="Center" Icon="{ui:SymbolIcon ArrowClockwise24}" AutomationProperties.Name="重新掃描" ToolTip="重新掃描" Margin="6,0,0,0" Command="{Binding RescanCommand}"/>
+          </Grid>
+          <ListBox Grid.Row="2" x:Name="Wall" ItemsSource="{Binding Rows}" SizeChanged="WallSize" BorderThickness="0" Background="Transparent" Padding="0"
+              ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="True"
+              VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+            <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+              <Setter Property="Focusable" Value="False"/><Setter Property="Padding" Value="0"/>
+              <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+            </Style></ListBox.ItemContainerStyle>
+            <ListBox.Resources>
+              <Style x:Key="CoverButton" TargetType="Button">
+                <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+                  <Border x:Name="CardBorder" Background="{TemplateBinding Background}" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                    <ContentPresenter/>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/></Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="CardBorder" Property="BorderBrush" Value="{DynamicResource TextFillColorPrimaryBrush}"/></Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate></Setter.Value></Setter>
+              </Style>
+              <DataTemplate x:Key="ShelfCard">
+                  <Grid Margin="0,0,12,18">
+                  <Button Style="{StaticResource CoverButton}" Click="BookClick" ToolTip="{Binding Title}" AutomationProperties.Name="{Binding Title}" Padding="0" VerticalContentAlignment="Top">
+                    <StackPanel Width="140">
+                      <Grid Height="210" ClipToBounds="True" Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                        <ui:SymbolIcon Symbol="BookOpen24" FontSize="36"/>
+                        <views:ShelfCover FilePath="{Binding Thumbnail}" Stretch="UniformToFill"/>
+                        <Border Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" HorizontalAlignment="Right" VerticalAlignment="Bottom" CornerRadius="4" Padding="6,2" Margin="5">
+                          <TextBlock Text="{Binding Status}" FontSize="11"/>
+                        </Border>
+                      </Grid>
+                      <TextBlock Text="{Binding Title}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Height="40" Margin="8,6,8,4" FontWeight="SemiBold"/>
+                    </StackPanel>
+                  </Button>
+                  <ui:Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="5" Padding="5"
+                      Icon="{ui:SymbolIcon FolderOpen24}" ToolTip="瀏覽分冊" AutomationProperties.Name="瀏覽分冊"
+                      Visibility="{Binding HasParts,Converter={StaticResource BoolVisibility}}"
+                      Command="{Binding DataContext.BrowseCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                  </Grid>
+              </DataTemplate>
+            </ListBox.Resources>
+            <ListBox.ItemTemplate><DataTemplate>
+              <views:ShelfRow CardTemplate="{StaticResource ShelfCard}"/>
+            </DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="2" Text="{Binding EmptyLabel}" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"/>
+          <TextBlock Grid.Row="3" Text="{Binding Activity}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Grid>
+      </Border>
+    </Grid>
+    <views:ReaderView x:Name="Reader" Grid.Row="1" Visibility="Collapsed"/>
+    <Border x:Name="Opening" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="OpeningText" Text="正在開啟漫畫…" Margin="0,0,0,16"/>
+        <ui:Button Content="返回書架" Click="CancelOpening" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</ui:FluentWindow>
+

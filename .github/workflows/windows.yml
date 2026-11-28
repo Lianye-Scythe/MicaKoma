@@ -1,0 +1,16 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish Windows x64
+        run: dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -r win-x64 --self-contained true -o dist/MicaKoma
+      - name: Verify wheel alignment
+        run: dotnet run --project tests/ReaderSmoke -c Release

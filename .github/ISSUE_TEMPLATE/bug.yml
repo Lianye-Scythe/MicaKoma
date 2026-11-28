@@ -1,0 +1,17 @@
+name: 問題回報
+description: 回報書庫、開檔或閱讀時遇到的問題
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MicaKoma 版本與 Windows 版本
+      placeholder: 例如 1.2.10，Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 重現步驟、預期與實際結果
+      description: 捲動問題可附上輸入裝置與每頁格數；掃描問題可用虛構檔名畫出目錄結構。
+    validations:
+      required: true

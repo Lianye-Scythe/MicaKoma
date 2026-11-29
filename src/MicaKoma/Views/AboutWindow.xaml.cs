@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using MicaKoma.ViewModels;
 
 namespace MicaKoma.Views;
@@ -14,6 +15,17 @@ public partial class AboutWindow : Wpf.Ui.Controls.FluentWindow
     {
         InitializeComponent();
         DataContext = this.updates = updates;
+    }
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && !Files.IsDropDownOpen)
+        {
+            e.Handled = true;
+            Close();
+            return;
+        }
+        base.OnPreviewKeyDown(e);
     }
 
     private void OpenRepository(object sender, RoutedEventArgs e) => Browse("");

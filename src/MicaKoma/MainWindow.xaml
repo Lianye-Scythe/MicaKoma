@@ -6,7 +6,7 @@
   <Grid>
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
     <ui:TitleBar x:Name="Titlebar" Title="MicaKoma">
-      <ui:TitleBar.Icon><ui:ImageIcon Source="Assets/MicaKoma.ico"/></ui:TitleBar.Icon>
+      <ui:TitleBar.Icon><ui:ImageIcon Source="Assets/Portrait.png" RenderOptions.BitmapScalingMode="HighQuality"/></ui:TitleBar.Icon>
     </ui:TitleBar>
     <Grid Grid.Row="1" x:Name="Shelf">
       <Grid.ColumnDefinitions><ColumnDefinition Width="192"/><ColumnDefinition/></Grid.ColumnDefinitions>

@@ -3,40 +3,45 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     Title="關於與更新" Icon="/Assets/MicaKoma.ico" Width="520" Height="480"
-    MinWidth="440" MinHeight="390" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
-  <Grid Margin="24">
-    <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto">
-      <StackPanel>
-        <StackPanel Orientation="Horizontal">
-          <Image Source="/Assets/MicaKoma.ico" Width="56" Height="56" Margin="0,0,14,0"/>
-          <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="MicaKoma" FontSize="24" FontWeight="SemiBold"/>
-            <TextBlock Text="{Binding Identity}"/>
+    MinWidth="440" MinHeight="390" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ExtendsContentIntoTitleBar="True" UseLayoutRounding="True">
+  <DockPanel>
+    <ui:TitleBar DockPanel.Dock="Top" Title="關於與更新" ShowMinimize="False" ShowMaximize="False"/>
+    <ui:Button x:Name="Dismiss" DockPanel.Dock="Bottom" Content="關閉" IsCancel="True"
+        HorizontalAlignment="Right" Margin="24,0,24,16" MinWidth="80"/>
+    <Grid Margin="24,12,24,12">
+      <ScrollViewer x:Name="Overview" VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <Image RenderOptions.BitmapScalingMode="HighQuality" Source="/Assets/Portrait.png" Width="56" Height="56" Margin="0,0,14,0"/>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="MicaKoma" FontSize="24" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding Identity}"/>
+            </StackPanel>
           </StackPanel>
+          <TextBlock Text="專案與授權" FontWeight="SemiBold" Margin="0,24,0,8"/>
+          <WrapPanel>
+            <ui:Button Content="GitHub 專案" Click="OpenRepository" Margin="0,0,8,6"/>
+            <ui:Button Content="回報問題" Click="OpenIssues" Margin="0,0,8,6"/>
+            <ui:Button Content="MIT 授權" Click="ShowLicense" Margin="0,0,8,6"/>
+            <ui:Button Content="第三方授權" Click="ShowNotices" Margin="0,0,0,6"/>
+          </WrapPanel>
+          <TextBlock Text="版本更新" FontWeight="SemiBold" Margin="0,20,0,8"/>
+          <CheckBox Content="啟動時檢查更新" IsChecked="{Binding Automatic, Mode=OneWay}" Click="ToggleAutomatic"/>
+          <TextBlock Text="每天最多自動向 GitHub 查詢一次。" Margin="0,0,0,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+          <WrapPanel>
+            <ui:Button Content="立即檢查更新" Click="CheckNow" IsEnabled="{Binding CanCheck}" Margin="0,0,8,4"/>
+            <ui:Button Content="前往下載新版" Click="OpenRelease" Visibility="{Binding Available,Converter={StaticResource BoolVisibility}}" Margin="0,0,0,4"/>
+          </WrapPanel>
+          <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
         </StackPanel>
-        <TextBlock Text="專案與授權" FontWeight="SemiBold" Margin="0,24,0,8"/>
-        <WrapPanel>
-          <ui:Button Content="GitHub 專案" Click="OpenRepository" Margin="0,0,8,6"/>
-          <ui:Button Content="回報問題" Click="OpenIssues" Margin="0,0,8,6"/>
-          <ui:Button Content="MIT 授權" Click="ShowLicense" Margin="0,0,8,6"/>
-          <ui:Button Content="第三方授權" Click="ShowNotices" Margin="0,0,0,6"/>
-        </WrapPanel>
-        <TextBlock Text="版本更新" FontWeight="SemiBold" Margin="0,20,0,8"/>
-        <CheckBox Content="啟動時檢查更新" IsChecked="{Binding Automatic, Mode=OneWay}" Click="ToggleAutomatic"/>
-        <TextBlock Text="每天最多自動向 GitHub 查詢一次。" Margin="0,0,0,12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-        <WrapPanel>
-          <ui:Button Content="立即檢查更新" Click="CheckNow" IsEnabled="{Binding CanCheck}" Margin="0,0,8,4"/>
-          <ui:Button Content="前往下載新版" Click="OpenRelease" Visibility="{Binding Available,Converter={StaticResource BoolVisibility}}" Margin="0,0,0,4"/>
-        </WrapPanel>
-        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
-      </StackPanel>
-    </ScrollViewer>
-    <DockPanel x:Name="Documents" Visibility="Collapsed">
-      <StackPanel DockPanel.Dock="Top">
-        <ui:Button Content="返回關於與更新" Click="ReturnToOverview" Margin="0,0,0,10"/>
-        <ComboBox x:Name="Files" SelectionChanged="SelectDocument" AutomationProperties.Name="授權文件" Margin="0,0,0,8"/>
-      </StackPanel>
-      <TextBox x:Name="DocumentText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="授權內容"/>
-    </DockPanel>
-  </Grid>
+      </ScrollViewer>
+      <DockPanel x:Name="Documents" Visibility="Collapsed">
+        <StackPanel DockPanel.Dock="Top">
+          <ui:Button Content="返回關於與更新" Click="ReturnToOverview" Margin="0,0,0,10"/>
+          <ComboBox x:Name="Files" SelectionChanged="SelectDocument" AutomationProperties.Name="授權文件" Margin="0,0,0,8"/>
+        </StackPanel>
+        <TextBox x:Name="DocumentText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="授權內容"/>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
 </ui:FluentWindow>

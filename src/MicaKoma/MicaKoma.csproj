@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>1.2.14</Version>
+    <Version>1.2.15</Version>
     <Authors>Lianye-Scythe</Authors>
     <TargetFramework>net10.0-windows</TargetFramework>
     <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
@@ -22,6 +22,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="ReaderSmoke" />
     <Resource Include="Assets/MicaKoma.ico" />
+    <Resource Include="Assets/Portrait.png" />
     <Content Include="../../LICENSE" Link="LICENSE" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../third-party/**/*" Link="third-party/%(RecursiveDir)%(Filename)%(Extension)" ExcludeFromSingleFile="true" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

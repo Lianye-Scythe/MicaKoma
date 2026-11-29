@@ -62,6 +62,15 @@ internal static class MixedVolumes
         if (restarted.Rows.SelectMany(row => row).Single(p => p.Key == folder).Progress != 2)
             throw new InvalidOperationException("Switching volumes lost independent progress");
 
+        await restarted.RemoveRootCommand.ExecuteAsync(restarted.Roots.Single());
+        var removed = new LibraryViewModel(store);
+        if (removed.Roots.Count != 0 || removed.Rows.Count != 0 || restarted.InParts || !File.Exists(pdf))
+            throw new InvalidOperationException("Removing a root must clear its shelf entries and preserve files");
+        await removed.ScanAsync([root]);
+        var restored = await removed.ResolveCoverAsync(removed.Rows.Single().Single(), default);
+        if (restored?.Key != pdf || restored.Progress != 3)
+            throw new InvalidOperationException("Re-adding a root must restore volume selection and progress");
+
         File.Delete(pdf);
         await restarted.ScanAsync([root]);
         parent = restarted.Rows.Single().Single();

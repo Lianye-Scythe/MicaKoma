@@ -103,6 +103,18 @@ internal sealed class LibraryStore
         return result;
     }
 
+    public void RemoveRoot(string root)
+    {
+        using var db = Open();
+        using var tx = db.BeginTransaction();
+        using var cmd = db.CreateCommand();
+        cmd.Transaction = tx;
+        cmd.CommandText = "DELETE FROM books WHERE root=$root; DELETE FROM roots WHERE path=$root";
+        cmd.Parameters.AddWithValue("$root", root);
+        cmd.ExecuteNonQuery();
+        tx.Commit();
+    }
+
     public void Replace(string root, List<Book> books)
     {
         using var db = Open();

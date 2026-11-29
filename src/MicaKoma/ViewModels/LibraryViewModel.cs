@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Win32;
@@ -23,17 +24,17 @@ internal sealed partial class LibraryViewModel : ObservableObject
     private Book[] activeParents = [];
     public bool InParts => trail.Count > 0;
     private readonly CancellationTokenSource lifetime = new();
-    [ObservableProperty] private List<RootFolder> roots = [];
+    [ObservableProperty] private ObservableCollection<RootFolder> roots = [];
     [ObservableProperty] private List<Book[]> rows = [];
     [ObservableProperty] private string search = "";
     [ObservableProperty] private string heading = "全部漫畫";
     [ObservableProperty] private string countLabel = "";
     [ObservableProperty] private string emptyLabel = "";
     [ObservableProperty] private string activity = "";
-    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(AddCommand)), NotifyCanExecuteChangedFor(nameof(RescanCommand)), NotifyCanExecuteChangedFor(nameof(BrowseCommand))]
+    [ObservableProperty, NotifyCanExecuteChangedFor(nameof(AddCommand)), NotifyCanExecuteChangedFor(nameof(RemoveRootCommand)), NotifyCanExecuteChangedFor(nameof(RescanCommand)), NotifyCanExecuteChangedFor(nameof(BrowseCommand))]
     private bool busy;
     public LibraryViewModel(LibraryStore store) { this.store = store; Reload(); }
-    private void Reload() { Roots = store.Roots().Select(path => new RootFolder(path)).ToList(); books = store.Books(); Refresh(); }
+    private void Reload() { Roots = new(store.Roots().Select(path => new RootFolder(path))); books = store.Books(); Refresh(); }
     partial void OnSearchChanged(string value) => Refresh();
     public void SetColumns(int value)
     {
@@ -139,6 +140,26 @@ internal sealed partial class LibraryViewModel : ObservableObject
         activeParents = trail.Select(entry => entry.Parent).Append(clicked).Where(b => b.ChooseVolume).ToArray();
         foreach (var parent in activeParents)
             store.RememberVolume(parent.Key, selected.ProgressKey);
+    }
+
+    [RelayCommand(CanExecute = nameof(Available))]
+    private async Task RemoveRootAsync(RootFolder folder)
+    {
+        Busy = true;
+        try
+        {
+            await Task.Run(() => store.RemoveRoot(folder.Path), lifetime.Token);
+            var paths = StringComparer.OrdinalIgnoreCase;
+            Roots.Remove(folder);
+            books.RemoveAll(book => paths.Equals(book.Root, folder.Path));
+            if (paths.Equals(rootFilter, folder.Path) || trail.Any(entry => paths.Equals(entry.Parent.Root, folder.Path)))
+                Filter(null, false);
+            else Refresh();
+            Activity = $"已從書庫移除「{folder.Name}」，保留原始檔案與閱讀進度。";
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException ex) { Activity = $"移除失敗：{ex.Message}"; }
+        catch (OperationCanceledException) { }
+        finally { Busy = false; }
     }
 
     private bool Available() => !Busy;

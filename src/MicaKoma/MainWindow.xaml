@@ -21,10 +21,16 @@
           <TextBlock Text="資料夾" Margin="10,32,0,8" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
           <ItemsControl ItemsSource="{Binding Roots}">
             <ItemsControl.ItemTemplate><DataTemplate>
-              <ui:Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" ToolTip="{Binding Path}" Appearance="Transparent"
+              <DockPanel>
+                <ui:Button DockPanel.Dock="Right" Appearance="Transparent" Padding="5" Margin="2,2,0,2"
+                    Icon="{ui:SymbolIcon Subtract16}" ToolTip="從書庫移除資料夾（保留檔案與進度）"
+                    AutomationProperties.Name="{Binding Name, StringFormat='從書庫移除 {0}'}"
+                    Command="{Binding DataContext.RemoveRootCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"/>
+                <ui:Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" ToolTip="{Binding Path}" Appearance="Transparent"
                   Command="{Binding DataContext.SelectRootCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Path}">
                 <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
-              </ui:Button>
+                </ui:Button>
+              </DockPanel>
             </DataTemplate></ItemsControl.ItemTemplate>
           </ItemsControl>
           <ui:Button Content="新增資料夾" Icon="{ui:SymbolIcon Add24}" Appearance="Transparent" Command="{Binding AddCommand}" Margin="0,6,0,0"/>

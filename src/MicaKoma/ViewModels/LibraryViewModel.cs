@@ -103,7 +103,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
             OnPropertyChanged(nameof(InParts));
             Refresh();
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or Microsoft.Data.Sqlite.SqliteException)
+        catch (Exception e) when (PageLoader.IsMediaError(e) || e is Microsoft.Data.Sqlite.SqliteException)
         { Activity = e.Message; }
         catch (OperationCanceledException) { }
         finally { Busy = false; if (Activity == "正在讀取分冊…") Activity = ""; }
@@ -116,8 +116,8 @@ internal sealed partial class LibraryViewModel : ObservableObject
             if (store.LastVolume(book.Key) is not string saved) return null;
             bool local = saved.EndsWith("|images", StringComparison.Ordinal);
             string path = local ? saved[..^7] : saved;
-            bool pdf = !local && ComicPage.IsPdf(path) && File.Exists(path);
-            if (!pdf && !Directory.Exists(path)) return null;
+            bool pdf = !local && ComicPage.IsPdf(path) && ComicArchives.Exists(path, directory: false);
+            if (!pdf && !ComicArchives.Exists(path, directory: true)) return null;
             string prefix = Path.EndsInDirectorySeparator(path) ? path : path + Path.DirectorySeparatorChar;
             var sources = book.Sources.Where(file => local
                 ? !ComicPage.IsPdf(file) && StringComparer.OrdinalIgnoreCase.Equals(Path.GetDirectoryName(file), path)
@@ -184,12 +184,14 @@ internal sealed partial class LibraryViewModel : ObservableObject
                 {
                     await Task.Run(() =>
                     {
-                        var scanned = new LibraryScanner().Scan(root, lifetime.Token);
+                        var scanner = new LibraryScanner();
+                        var scanned = scanner.Scan(root, lifetime.Token);
+                        errors.AddRange(scanner.Warnings);
                         lifetime.Token.ThrowIfCancellationRequested();
                         store.Replace(root, scanned);
                     }, lifetime.Token);
                 }
-                catch (Exception e) when (e is IOException or UnauthorizedAccessException or Microsoft.Data.Sqlite.SqliteException)
+                catch (Exception e) when (PageLoader.IsMediaError(e) || e is Microsoft.Data.Sqlite.SqliteException)
                 { errors.Add($"{root}：{e.Message}"); }
             }
             if (InParts) Filter(rootFilter, ongoing);

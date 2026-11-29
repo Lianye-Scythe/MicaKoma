@@ -161,6 +161,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         active = null;
         if (full) ToggleFull();
         Reader.Clear();
+        _ = Task.Run(ComicArchives.Release);
         Reader.Visibility = Visibility.Collapsed;
         Shelf.Visibility = Visibility.Visible;
     }

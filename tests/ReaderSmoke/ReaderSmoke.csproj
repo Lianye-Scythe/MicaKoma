@@ -7,6 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="Fixtures/*" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/MicaKoma/MicaKoma.csproj" />
   </ItemGroup>
 </Project>

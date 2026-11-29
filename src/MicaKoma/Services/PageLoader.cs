@@ -14,7 +14,7 @@ internal static class PageLoader
     private static readonly SemaphoreSlim Slots = new(3);
     public static bool IsMediaError(Exception e) => e is IOException or InvalidDataException or UnauthorizedAccessException
         or NotSupportedException or ArgumentException or FormatException or InvalidOperationException
-        or COMException or PDFtoImage.Exceptions.PdfException;
+        or SharpCompress.Common.SharpCompressException or COMException or PDFtoImage.Exceptions.PdfException;
 
     public static void Index(Book book, CancellationToken token, Action<List<ComicPage>, int, bool> publish)
     {
@@ -40,7 +40,7 @@ internal static class PageLoader
                 if (ComicPage.IsPdf(file))
                 {
                     if (batch.Count > 0 && emitted == 0) Flush();
-                    int count = counts.Get(file);
+                    int count = counts.Get(file, token);
                     var pdfChapter = Path.GetRelativePath(book.Key, file);
                     if (pdfChapter == ".") pdfChapter = Path.GetFileName(file);
                     for (int i = 0; i < count; i++)
@@ -76,7 +76,7 @@ internal static class PageLoader
         {
             return await Task.Run(() =>
             {
-                using var file = File.OpenRead(page.Path);
+                using var file = ComicArchives.Open(page.Path, token);
                 if (ComicPage.IsPdf(page.Path))
                 {
                     var size = Conversion.GetPageSize(file, page.Index);
@@ -110,7 +110,7 @@ internal static class PageLoader
             return await Task.Run(() =>
             {
                 token.ThrowIfCancellationRequested();
-                var image = Decode(page.Path, page.Index, width);
+                var image = Decode(page.Path, page.Index, width, token);
                 token.ThrowIfCancellationRequested();
                 return image;
             }, token).ConfigureAwait(false);
@@ -127,9 +127,9 @@ internal static class PageLoader
         return Math.Max(1, (int)Math.Min(screenPixels, limit));
     }
 
-    private static BitmapSource Decode(string path, int index, int width)
+    private static BitmapSource Decode(string path, int index, int width, CancellationToken token)
     {
-        using var stream = File.OpenRead(path);
+        using var stream = ComicArchives.Open(path, token);
         if (ComicPage.IsPdf(path))
         {
             using var page = Conversion.ToImage(stream, index, options: new PDFtoImage.RenderOptions(Width: width, WithAspectRatio: true));
@@ -164,15 +164,15 @@ internal static class PageLoader
         return result;
     }
 
-    public static string Thumbnail(string path)
+    public static string Thumbnail(string path, CancellationToken token = default)
     {
-        var info = new FileInfo(path);
+        var info = new FileInfo(ComicArchives.Container(path) ?? path);
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{path}|{info.Length}|{info.LastWriteTimeUtc.Ticks}")));
         var dir = Path.Combine(LibraryStore.Home, "Cache", "Thumbnails");
         Directory.CreateDirectory(dir);
         var target = Path.Combine(dir, hash + ".jpg");
         if (File.Exists(target)) return target;
-        using var stream = File.OpenRead(path);
+        using var stream = ComicArchives.Open(path, token);
         double w, h;
         if (ComicPage.IsPdf(path))
         {
@@ -183,7 +183,7 @@ internal static class PageLoader
         {
             (w,h) = ImageSize(stream, path);
         }
-        var bitmap = Decode(path, 0, DecodeWidth(new(path, 0, w, h, ""), 360));
+        var bitmap = Decode(path, 0, DecodeWidth(new(path, 0, w, h, ""), 360), token);
         var encoder = new JpegBitmapEncoder { QualityLevel = 83 };
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
         var temp = target + "." + Guid.NewGuid().ToString("N");

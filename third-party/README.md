@@ -8,6 +8,7 @@ MicaKoma's MIT license applies to its own source code. The Windows x64 release a
 | MVVM Toolkit | [CommunityToolkit.Mvvm](CommunityToolkit.Mvvm/) |
 | SQLite database and .NET bindings | [SQLite](SQLite/), [SQLitePCL.raw](SQLitePCL.raw/), [Microsoft.Data.Sqlite](Microsoft.Data.Sqlite/) |
 | WebP and bitmap processing | [SkiaSharp](SkiaSharp/) |
+| Comic archive reading | [SharpCompress](SharpCompress/) |
 | PDF rendering | [PDFtoImage](PDFtoImage/), [PDFium and bundled libraries](PDFium/) |
 | .NET and Windows Desktop runtimes | [.NET](NET/), [WindowsDesktop](WindowsDesktop/) |
 

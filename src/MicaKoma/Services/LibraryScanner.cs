@@ -23,19 +23,29 @@ internal sealed class LibraryScanner
         IgnoreInaccessible = false
     };
 
-    private static (string[] images, string[] branches) List(string dir)
+    public static bool IsImage(string path) => Images.Contains(Path.GetExtension(path));
+    public List<string> Warnings { get; } = [];
+
+    private static (string[] images, string[] branches) List(string dir, CancellationToken token)
     {
+        if (ComicArchives.Container(dir) is string container) return ComicArchives.List(container, dir, token);
         var entries = new DirectoryInfo(dir).GetFileSystemInfos("*", Options)
             .Where(e => !e.Name.Equals(".cache", StringComparison.OrdinalIgnoreCase))
             .OrderBy(e => e.Name, NaturalOrder.Instance).ToArray();
         return (entries.OfType<FileInfo>().Where(e => Images.Contains(e.Extension)).Select(e => e.FullName).ToArray(),
-            entries.Where(e => e is DirectoryInfo || ComicPage.IsPdf(e.Name)).Select(e => e.FullName).ToArray());
+            entries.Where(e => e is DirectoryInfo || ComicPage.IsPdf(e.Name) || ComicArchives.Supported(e.Name)).Select(e => e.FullName).ToArray());
     }
 
     public List<Book> Scan(string root, CancellationToken token, bool parts = false, bool splitMixed = false)
     {
+        try { return ScanCore(root, token, parts, splitMixed); }
+        finally { ComicArchives.Release(); }
+    }
+
+    private List<Book> ScanCore(string root, CancellationToken token, bool parts, bool splitMixed)
+    {
         var books = new List<Book>();
-        var (loose, entries) = List(root);
+        var (loose, entries) = List(root, token);
         if (splitMixed && Jacket(loose, entries) is string coverFile)
             loose = loose.Where(file => file != coverFile).ToArray();
         if (loose.Length > 0)
@@ -46,24 +56,37 @@ internal sealed class LibraryScanner
         foreach (var entry in entries)
         {
             token.ThrowIfCancellationRequested();
-            if (File.Exists(entry)) { Add(entry, splitMixed ? Path.GetFileName(entry) : Path.GetFileNameWithoutExtension(entry), [entry], entry); continue; }
+            if (ComicPage.IsPdf(entry) && ComicArchives.Exists(entry, directory: false)) { Add(entry, splitMixed ? Path.GetFileName(entry) : Path.GetFileNameWithoutExtension(entry), [entry], entry); continue; }
             var sources = new List<string>();
             string? cover = null;
-            Visit(entry);
-            if (sources.Count > 0) Add(entry, Path.GetFileName(entry), sources.ToArray(), cover ?? sources[0]);
+            VisitBranch(entry);
+            if (sources.Count > 0) Add(entry, ComicArchives.Supported(entry) && File.Exists(entry) ? Path.GetFileNameWithoutExtension(entry) : Path.GetFileName(entry), sources.ToArray(), cover ?? sources[0]);
+
+            void VisitBranch(string dir)
+            {
+                if (!ComicArchives.Supported(dir) || !File.Exists(dir)) { Visit(dir); return; }
+                try
+                {
+                    int before = sources.Count;
+                    Visit(dir);
+                    if (sources.Count == before) Warnings.Add($"{dir}：沒有可讀的圖片或 PDF（可能需要密碼）。");
+                }
+                catch (Exception ex) when (PageLoader.IsMediaError(ex))
+                { Warnings.Add($"{dir}：{ex.Message}"); }
+            }
 
             void Visit(string dir)
             {
                 token.ThrowIfCancellationRequested();
-                var (images, branches) = List(dir);
+                var (images, branches) = List(dir, token);
                 var jacket = Jacket(images, branches);
                 cover ??= jacket ?? images.FirstOrDefault();
                 var before = sources.Count;
                 sources.AddRange(images.Where(p => p != jacket));
                 foreach (var branch in branches)
                 {
-                    if (ComicPage.IsPdf(branch) && !Directory.Exists(branch)) { sources.Add(branch); cover ??= branch; }
-                    else Visit(branch);
+                    if (ComicPage.IsPdf(branch) && ComicArchives.Exists(branch, directory: false)) { sources.Add(branch); cover ??= branch; }
+                    else VisitBranch(branch);
                 }
                 if (sources.Count == before && jacket != null) sources.Add(jacket);
             }
@@ -77,7 +100,7 @@ internal sealed class LibraryScanner
             foreach (var candidate in sources.Prepend(cover).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 token.ThrowIfCancellationRequested();
-                try { thumb = PageLoader.Thumbnail(candidate); break; }
+                try { thumb = PageLoader.Thumbnail(candidate, token); break; }
                 catch (Exception e) when (PageLoader.IsMediaError(e)) { }
             }
             books.Add(new Book { Root = root, Key = key, Title = title, Sources = sources, Thumbnail = thumb, LocalImages = localImages,

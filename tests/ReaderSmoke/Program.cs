@@ -31,6 +31,7 @@ internal static class Program
                 png.Frames.Add(BitmapFrame.Create(BitmapSource.Create(4, 8, 96, 96,
                     PixelFormats.Bgra32, null, new byte[128], 16)));
                 using (var file = File.Create(path)) png.Save(file);
+                await ArchiveBooks.Verify(fixture.FullName, path);
                 await Updates.Verify();
                 await MixedVolumes.Verify(fixture.FullName, path);
                 var book = new Book { Root = fixture.FullName, Key = path, Title = "Fixture", Sources = [path], Progress = 49 };

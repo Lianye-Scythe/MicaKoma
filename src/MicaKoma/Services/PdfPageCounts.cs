@@ -6,7 +6,7 @@ namespace MicaKoma.Services;
 internal sealed class PdfPageCounts : IDisposable
 {
     private SqliteConnection? db;
-    public int Get(string path)
+    public int Get(string path, CancellationToken token)
     {
         if (db == null)
         {
@@ -16,14 +16,14 @@ internal sealed class PdfPageCounts : IDisposable
             setup.CommandText = "CREATE TABLE IF NOT EXISTS pdf_counts(path TEXT PRIMARY KEY COLLATE NOCASE, length INTEGER, modified INTEGER, pages INTEGER)";
             setup.ExecuteNonQuery();
         }
-        var info = new FileInfo(path);
+        var info = new FileInfo(ComicArchives.Container(path) ?? path);
         using var cmd = db.CreateCommand();
         cmd.Parameters.AddWithValue("$p", path);
         cmd.Parameters.AddWithValue("$l", info.Length);
         cmd.Parameters.AddWithValue("$m", info.LastWriteTimeUtc.Ticks);
         cmd.CommandText = "SELECT pages FROM pdf_counts WHERE path=$p AND length=$l AND modified=$m";
         if (cmd.ExecuteScalar() is long count) return checked((int)count);
-        using var input = File.OpenRead(path);
+        using var input = ComicArchives.Open(path, token);
         int pages = Conversion.GetPageCount(input);
         cmd.Parameters.AddWithValue("$n", pages);
         cmd.CommandText = "INSERT OR REPLACE INTO pdf_counts VALUES($p,$l,$m,$n)";

@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shelf" xml:space="preserve">
+    <value>書架</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>漫畫庫</value>
+  </data>
+  <data name="AllBooks" xml:space="preserve">
+    <value>全部漫畫</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>閱讀中</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="RemoveHint" xml:space="preserve">
+    <value>從書庫移除資料夾（保留檔案與進度）</value>
+  </data>
+  <data name="RemoveNamed" xml:space="preserve">
+    <value>從書庫移除 {0}</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>新增資料夾</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>上一層</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜尋作品</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新掃描</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>瀏覽分冊</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>正在開啟漫畫…</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回書架</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>全螢幕</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>頁面適配</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>適合寬度</value>
+  </data>
+  <data name="FitHeight" xml:space="preserve">
+    <value>整頁高度</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>閱讀模式</value>
+  </data>
+  <data name="Vertical" xml:space="preserve">
+    <value>瀑布流</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>單頁</value>
+  </data>
+  <data name="Double" xml:space="preserve">
+    <value>雙頁右翻</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>章節</value>
+  </data>
+  <data name="Prev" xml:space="preserve">
+    <value>上一頁</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一頁</value>
+  </data>
+  <data name="Jump" xml:space="preserve">
+    <value>跳頁</value>
+  </data>
+  <data name="WheelSteps" xml:space="preserve">
+    <value>每頁滾輪格數</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>縮放比例</value>
+  </data>
+  <data name="ZoomValue" xml:space="preserve">
+    <value>縮放 {0:P0}</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>{0} 格／頁</value>
+  </data>
+  <data name="AutoSteps" xml:space="preserve">
+    <value>自動 · {0} 格／頁</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>（略過 {0} 份無法開啟的 PDF）</value>
+  </data>
+  <data name="Indexing" xml:space="preserve">
+    <value> · 編目中</value>
+  </data>
+  <data name="Unreadable" xml:space="preserve">
+    <value>無法讀取：{0}</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>關於與更新</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="ProjectLicenses" xml:space="preserve">
+    <value>專案與授權</value>
+  </data>
+  <data name="GitHub" xml:space="preserve">
+    <value>GitHub 專案</value>
+  </data>
+  <data name="Issues" xml:space="preserve">
+    <value>回報問題</value>
+  </data>
+  <data name="MIT" xml:space="preserve">
+    <value>MIT 授權</value>
+  </data>
+  <data name="Notices" xml:space="preserve">
+    <value>第三方授權</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>版本更新</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>啟動時檢查更新</value>
+  </data>
+  <data name="CheckDaily" xml:space="preserve">
+    <value>每天最多自動向 GitHub 查詢一次。</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>立即檢查更新</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>前往下載新版</value>
+  </data>
+  <data name="BackAbout" xml:space="preserve">
+    <value>返回關於與更新</value>
+  </data>
+  <data name="LicenseFile" xml:space="preserve">
+    <value>授權文件</value>
+  </data>
+  <data name="LicenseText" xml:space="preserve">
+    <value>授權內容</value>
+  </data>
+  <data name="BrowserFailed" xml:space="preserve">
+    <value>無法開啟瀏覽器</value>
+  </data>
+  <data name="NoticesMissing" xml:space="preserve">
+    <value>找不到第三方授權文件。</value>
+  </data>
+  <data name="NoticesFailed" xml:space="preserve">
+    <value>無法開啟第三方授權</value>
+  </data>
+  <data name="ArchiveMissing" xml:space="preserve">
+    <value>壓縮檔內找不到此頁。</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>找不到壓縮檔內頁。</value>
+  </data>
+  <data name="LocalImages" xml:space="preserve">
+    <value>本層圖片</value>
+  </data>
+  <data name="ArchiveEmpty" xml:space="preserve">
+    <value>{0}：沒有可讀的圖片或 PDF（可能需要密碼）。</value>
+  </data>
+  <data name="BadSize" xml:space="preserve">
+    <value>無效的頁面尺寸</value>
+  </data>
+  <data name="BadWebP" xml:space="preserve">
+    <value>無法辨識 WebP</value>
+  </data>
+  <data name="DecodeWebP" xml:space="preserve">
+    <value>無法解碼 WebP</value>
+  </data>
+  <data name="WheelSaveFailed" xml:space="preserve">
+    <value>滾輪設定儲存失敗：{0}</value>
+  </data>
+  <data name="Locating" xml:space="preserve">
+    <value>正在定位第 {0} 頁…</value>
+  </data>
+  <data name="LocatingCount" xml:space="preserve">
+    <value>正在定位第 {0} 頁（已編目 {1} 頁）…</value>
+  </data>
+  <data name="NoPages" xml:space="preserve">
+    <value>找不到可讀頁面。請確認檔案仍在原處，且 PDF 可以免密碼開啟。</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>無法開啟漫畫</value>
+  </data>
+  <data name="ProgressFailed" xml:space="preserve">
+    <value>進度儲存失敗：{0}</value>
+  </data>
+  <data name="BookCount" xml:space="preserve">
+    <value>{0} 部作品</value>
+  </data>
+  <data name="EmptyLibrary" xml:space="preserve">
+    <value>加入存放漫畫的資料夾，封面就會出現在這裡。</value>
+  </data>
+  <data name="EmptyReading" xml:space="preserve">
+    <value>目前沒有讀到一半的漫畫。</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>找不到符合條件的作品。</value>
+  </data>
+  <data name="LoadingVolumes" xml:space="preserve">
+    <value>正在讀取分冊…</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>已從書庫移除「{0}」，保留原始檔案與閱讀進度。</value>
+  </data>
+  <data name="RemoveFailed" xml:space="preserve">
+    <value>移除失敗：{0}</value>
+  </data>
+  <data name="PickFolder" xml:space="preserve">
+    <value>選取存放多部漫畫的根資料夾</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在掃描　{0}</value>
+  </data>
+  <data name="SelectVolume" xml:space="preserve">
+    <value>選冊</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>第 {0} 頁</value>
+  </data>
+  <data name="PageCount" xml:space="preserve">
+    <value>{0} 頁</value>
+  </data>
+  <data name="Unread" xml:space="preserve">
+    <value>未讀</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>版本 {0}　·　作者 {1}</value>
+  </data>
+  <data name="NewBadge" xml:space="preserve">
+    <value>關於與更新　·　有新版</value>
+  </data>
+  <data name="UpdateSaveFailed" xml:space="preserve">
+    <value>無法儲存更新設定。</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>正在向 GitHub 查詢…</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>無法取得 GitHub 版本資訊，請稍後再試。</value>
+  </data>
+  <data name="CheckSaveFailed" xml:space="preserve">
+    <value>無法儲存更新檢查資訊。</value>
+  </data>
+  <data name="UpdateFound" xml:space="preserve">
+    <value>有新版本 {0} 可供下載。</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>目前已是最新版本。</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language / 語言</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>下次啟動時套用語言設定。</value>
+  </data>
+</root>

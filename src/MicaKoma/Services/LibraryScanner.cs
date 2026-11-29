@@ -51,7 +51,7 @@ internal sealed class LibraryScanner
         if (loose.Length > 0)
         {
             // Browsing a directory exposes every loose image, even a presumed jacket.
-            Add(root, parts ? "本層圖片" : new DirectoryInfo(root).Name, loose, PickCover(loose), parts);
+            Add(root, parts ? Strings.Get("LocalImages") : new DirectoryInfo(root).Name, loose, PickCover(loose), parts);
         }
         foreach (var entry in entries)
         {
@@ -69,7 +69,7 @@ internal sealed class LibraryScanner
                 {
                     int before = sources.Count;
                     Visit(dir);
-                    if (sources.Count == before) Warnings.Add($"{dir}：沒有可讀的圖片或 PDF（可能需要密碼）。");
+                    if (sources.Count == before) Warnings.Add(Strings.Format("ArchiveEmpty", dir));
                 }
                 catch (Exception ex) when (PageLoader.IsMediaError(ex))
                 { Warnings.Add($"{dir}：{ex.Message}"); }

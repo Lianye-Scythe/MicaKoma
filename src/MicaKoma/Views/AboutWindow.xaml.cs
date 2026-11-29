@@ -15,11 +15,24 @@ public partial class AboutWindow : Wpf.Ui.Controls.FluentWindow
     {
         InitializeComponent();
         DataContext = this.updates = updates;
+        LanguagePicker.SelectedValue = Strings.Preference;
+        LanguagePicker.SelectionChanged += ChangeLanguage;
+    }
+
+    private void ChangeLanguage(object sender, SelectionChangedEventArgs e)
+    {
+        if (LanguagePicker.SelectedValue is not string value || value == Strings.Preference) return;
+        try { Strings.SavePreference(value); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            LanguagePicker.SelectedValue = Strings.Preference;
+            MessageBox.Show(this, ex.Message, Strings.Get("Language"));
+        }
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && !Files.IsDropDownOpen)
+        if (e.Key == Key.Escape && !Files.IsDropDownOpen && !LanguagePicker.IsDropDownOpen)
         {
             e.Handled = true;
             Close();
@@ -34,7 +47,7 @@ public partial class AboutWindow : Wpf.Ui.Controls.FluentWindow
     private void Browse(string path)
     {
         try { Process.Start(new ProcessStartInfo(UpdateViewModel.Repository + path) { UseShellExecute = true }); }
-        catch (Win32Exception ex) { MessageBox.Show(this, ex.Message, "無法開啟瀏覽器"); }
+        catch (Win32Exception ex) { MessageBox.Show(this, ex.Message, Strings.Get("BrowserFailed")); }
     }
 
     private async void CheckNow(object sender, RoutedEventArgs e) => await updates.CheckAsync();
@@ -50,11 +63,11 @@ public partial class AboutWindow : Wpf.Ui.Controls.FluentWindow
             var paths = Directory.GetFiles(Path.Combine(root, "third-party"), "*", SearchOption.AllDirectories)
                 .Select(path => Path.GetRelativePath(root, path)).OrderBy(path => Path.GetFileName(path) != "README.md")
                 .ThenBy(path => path, StringComparer.OrdinalIgnoreCase).ToArray();
-            if (paths.Length == 0) throw new FileNotFoundException("找不到第三方授權文件。");
+            if (paths.Length == 0) throw new FileNotFoundException(Strings.Get("NoticesMissing"));
             ShowFiles(paths);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        { MessageBox.Show(this, ex.Message, "無法開啟第三方授權"); }
+        { MessageBox.Show(this, ex.Message, Strings.Get("NoticesFailed")); }
     }
 
     private void ShowFiles(string[] paths)

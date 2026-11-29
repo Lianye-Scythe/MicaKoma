@@ -57,7 +57,7 @@ internal static class PageLoader
                     if (dir != previousDirectory)
                     {
                         chapter = Path.GetRelativePath(book.Key, dir);
-                        if (chapter == ".") chapter = "本層圖片";
+                        if (chapter == ".") chapter = Strings.Get("LocalImages");
                         previousDirectory = dir;
                     }
                     batch.Add(new(file, 0, 0, 0, chapter));
@@ -80,7 +80,7 @@ internal static class PageLoader
                 if (ComicPage.IsPdf(page.Path))
                 {
                     var size = Conversion.GetPageSize(file, page.Index);
-                    if (size.Width <= 0 || size.Height <= 0) throw new InvalidDataException("無效的頁面尺寸");
+                    if (size.Width <= 0 || size.Height <= 0) throw new InvalidDataException(Strings.Get("BadSize"));
                     return page with { Width = size.Width, Height = size.Height };
                 }
                 var sizePx = ImageSize(file, page.Path);
@@ -94,7 +94,7 @@ internal static class PageLoader
     {
         if (Path.GetExtension(path).Equals(".webp", StringComparison.OrdinalIgnoreCase))
         {
-            using var codec = SKCodec.Create(stream) ?? throw new InvalidDataException("無法辨識 WebP");
+            using var codec = SKCodec.Create(stream) ?? throw new InvalidDataException(Strings.Get("BadWebP"));
             return (codec.Info.Width, codec.Info.Height);
         }
         var frame = BitmapDecoder.Create(stream, BitmapCreateOptions.DelayCreation | BitmapCreateOptions.IgnoreColorProfile,
@@ -137,11 +137,11 @@ internal static class PageLoader
         }
         if (Path.GetExtension(path).Equals(".webp", StringComparison.OrdinalIgnoreCase))
         {
-            using var codec = SKCodec.Create(stream) ?? throw new InvalidDataException("無法辨識 WebP");
+            using var codec = SKCodec.Create(stream) ?? throw new InvalidDataException(Strings.Get("BadWebP"));
             var size = codec.GetScaledDimensions(Math.Min(1f, (float)width / codec.Info.Width));
             using var bitmap = new SKBitmap(size.Width, size.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
             if (codec.GetPixels(bitmap.Info, bitmap.GetPixels()) != SKCodecResult.Success)
-                throw new InvalidDataException("無法解碼 WebP");
+                throw new InvalidDataException(Strings.Get("DecodeWebP"));
             return CopyPixels(bitmap);
         }
         var image = new BitmapImage();

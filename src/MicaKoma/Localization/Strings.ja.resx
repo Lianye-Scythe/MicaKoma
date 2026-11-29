@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shelf" xml:space="preserve">
+    <value>本棚</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>漫画ライブラリ</value>
+  </data>
+  <data name="AllBooks" xml:space="preserve">
+    <value>すべての漫画</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>読書中</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="RemoveHint" xml:space="preserve">
+    <value>本棚からフォルダーを外す（ファイルと読書履歴は保持）</value>
+  </data>
+  <data name="RemoveNamed" xml:space="preserve">
+    <value>本棚から「{0}」を外す</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>フォルダーを追加</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>ひとつ上へ</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>作品を検索</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>再スキャン</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>巻の一覧</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>漫画を開いています…</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>本棚に戻る</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>全画面</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>ページの表示サイズ</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>幅に合わせる</value>
+  </data>
+  <data name="FitHeight" xml:space="preserve">
+    <value>高さに合わせる</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>表示モード</value>
+  </data>
+  <data name="Vertical" xml:space="preserve">
+    <value>縦スクロール</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>単ページ</value>
+  </data>
+  <data name="Double" xml:space="preserve">
+    <value>見開き（右開き）</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>章</value>
+  </data>
+  <data name="Prev" xml:space="preserve">
+    <value>前のページ</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次のページ</value>
+  </data>
+  <data name="Jump" xml:space="preserve">
+    <value>ページ移動</value>
+  </data>
+  <data name="WheelSteps" xml:space="preserve">
+    <value>1ページあたりのホイール目盛り</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>拡大率</value>
+  </data>
+  <data name="ZoomValue" xml:space="preserve">
+    <value>倍率 {0:P0}</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>{0} 目盛り／ページ</value>
+  </data>
+  <data name="AutoSteps" xml:space="preserve">
+    <value>自動 · {0} 目盛り／ページ</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>（読み込めない PDF {0} 件をスキップ）</value>
+  </data>
+  <data name="Indexing" xml:space="preserve">
+    <value> · 読み込み中</value>
+  </data>
+  <data name="Unreadable" xml:space="preserve">
+    <value>読み込めません：{0}</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>このアプリについて</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="ProjectLicenses" xml:space="preserve">
+    <value>プロジェクトとライセンス</value>
+  </data>
+  <data name="GitHub" xml:space="preserve">
+    <value>GitHub プロジェクト</value>
+  </data>
+  <data name="Issues" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="MIT" xml:space="preserve">
+    <value>MIT ライセンス</value>
+  </data>
+  <data name="Notices" xml:space="preserve">
+    <value>サードパーティーライセンス</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>起動時に更新を確認</value>
+  </data>
+  <data name="CheckDaily" xml:space="preserve">
+    <value>自動確認は1日1回までです。</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>今すぐ更新を確認</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>新版をダウンロード</value>
+  </data>
+  <data name="BackAbout" xml:space="preserve">
+    <value>アプリ情報に戻る</value>
+  </data>
+  <data name="LicenseFile" xml:space="preserve">
+    <value>ライセンス文書</value>
+  </data>
+  <data name="LicenseText" xml:space="preserve">
+    <value>ライセンス本文</value>
+  </data>
+  <data name="BrowserFailed" xml:space="preserve">
+    <value>ブラウザーを開けません</value>
+  </data>
+  <data name="NoticesMissing" xml:space="preserve">
+    <value>サードパーティーのライセンス文書が見つかりません。</value>
+  </data>
+  <data name="NoticesFailed" xml:space="preserve">
+    <value>ライセンス文書を開けません</value>
+  </data>
+  <data name="ArchiveMissing" xml:space="preserve">
+    <value>アーカイブ内にページが見つかりません。</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>アーカイブ内に該当ファイルが見つかりません。</value>
+  </data>
+  <data name="LocalImages" xml:space="preserve">
+    <value>このフォルダーの画像</value>
+  </data>
+  <data name="ArchiveEmpty" xml:space="preserve">
+    <value>{0}：読み込める画像や PDF がありません。パスワードが必要な場合があります。</value>
+  </data>
+  <data name="BadSize" xml:space="preserve">
+    <value>ページサイズが無効です</value>
+  </data>
+  <data name="BadWebP" xml:space="preserve">
+    <value>WebP 画像を認識できません</value>
+  </data>
+  <data name="DecodeWebP" xml:space="preserve">
+    <value>WebP 画像をデコードできません</value>
+  </data>
+  <data name="WheelSaveFailed" xml:space="preserve">
+    <value>ホイール設定を保存できません：{0}</value>
+  </data>
+  <data name="Locating" xml:space="preserve">
+    <value>{0} ページを探しています…</value>
+  </data>
+  <data name="LocatingCount" xml:space="preserve">
+    <value>{0} ページを探しています（{1} ページ読み込み済み）…</value>
+  </data>
+  <data name="NoPages" xml:space="preserve">
+    <value>読み込めるページがありません。ファイルの場所と PDF のパスワード設定をご確認ください。</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>漫画を開けません</value>
+  </data>
+  <data name="ProgressFailed" xml:space="preserve">
+    <value>読書履歴を保存できません：{0}</value>
+  </data>
+  <data name="BookCount" xml:space="preserve">
+    <value>{0} 作品</value>
+  </data>
+  <data name="EmptyLibrary" xml:space="preserve">
+    <value>漫画のフォルダーを追加すると、ここに表紙が並びます。</value>
+  </data>
+  <data name="EmptyReading" xml:space="preserve">
+    <value>読みかけの漫画はありません。</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>一致する作品がありません。</value>
+  </data>
+  <data name="LoadingVolumes" xml:space="preserve">
+    <value>巻の一覧を読み込み中…</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>本棚から「{0}」を外しました。元のファイルと読書履歴は保持されます。</value>
+  </data>
+  <data name="RemoveFailed" xml:space="preserve">
+    <value>フォルダーを外せません：{0}</value>
+  </data>
+  <data name="PickFolder" xml:space="preserve">
+    <value>漫画をまとめて保存しているフォルダーを選択</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>スキャン中：{0}</value>
+  </data>
+  <data name="SelectVolume" xml:space="preserve">
+    <value>巻を選択</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>{0} ページ目</value>
+  </data>
+  <data name="PageCount" xml:space="preserve">
+    <value>全 {0} ページ</value>
+  </data>
+  <data name="Unread" xml:space="preserve">
+    <value>未読</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>バージョン {0}　·　作者 {1}</value>
+  </data>
+  <data name="NewBadge" xml:space="preserve">
+    <value>アプリ情報 · 更新あり</value>
+  </data>
+  <data name="UpdateSaveFailed" xml:space="preserve">
+    <value>更新設定を保存できませんでした。</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>GitHub に問い合わせています…</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>GitHub に接続できません。しばらくしてからお試しください。</value>
+  </data>
+  <data name="CheckSaveFailed" xml:space="preserve">
+    <value>更新の確認結果を保存できません。</value>
+  </data>
+  <data name="UpdateFound" xml:space="preserve">
+    <value>バージョン {0} をダウンロードできます。</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>最新バージョンです。</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>システム設定に従う</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language / 言語</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>言語設定は次回の起動時に反映されます。</value>
+  </data>
+</root>

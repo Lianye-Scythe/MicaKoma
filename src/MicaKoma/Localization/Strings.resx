@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shelf" xml:space="preserve">
+    <value>Library</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>Manga library</value>
+  </data>
+  <data name="AllBooks" xml:space="preserve">
+    <value>All comics</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>Continue reading</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="RemoveHint" xml:space="preserve">
+    <value>Remove folder from library (keep files and progress)</value>
+  </data>
+  <data name="RemoveNamed" xml:space="preserve">
+    <value>Remove {0} from library</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>Up one level</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search comics</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse volumes</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Opening comic…</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back to library</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Page fit</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>Fit width</value>
+  </data>
+  <data name="FitHeight" xml:space="preserve">
+    <value>Fit height</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Reading mode</value>
+  </data>
+  <data name="Vertical" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>Single page</value>
+  </data>
+  <data name="Double" xml:space="preserve">
+    <value>Two-page (RTL)</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>Chapters</value>
+  </data>
+  <data name="Prev" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Jump" xml:space="preserve">
+    <value>Go to page</value>
+  </data>
+  <data name="WheelSteps" xml:space="preserve">
+    <value>Wheel steps per page</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>Zoom level</value>
+  </data>
+  <data name="ZoomValue" xml:space="preserve">
+    <value>Zoom {0:P0}</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>{0} / page</value>
+  </data>
+  <data name="AutoSteps" xml:space="preserve">
+    <value>Auto · {0} / page</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value> (Unreadable PDFs skipped: {0})</value>
+  </data>
+  <data name="Indexing" xml:space="preserve">
+    <value> · Indexing</value>
+  </data>
+  <data name="Unreadable" xml:space="preserve">
+    <value>Could not read {0}</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About &amp; updates</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ProjectLicenses" xml:space="preserve">
+    <value>Project and licenses</value>
+  </data>
+  <data name="GitHub" xml:space="preserve">
+    <value>GitHub project</value>
+  </data>
+  <data name="Issues" xml:space="preserve">
+    <value>Report an issue</value>
+  </data>
+  <data name="MIT" xml:space="preserve">
+    <value>MIT license</value>
+  </data>
+  <data name="Notices" xml:space="preserve">
+    <value>Third-party licenses</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>Check for updates at startup</value>
+  </data>
+  <data name="CheckDaily" xml:space="preserve">
+    <value>Checks GitHub automatically at most once a day.</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download update</value>
+  </data>
+  <data name="BackAbout" xml:space="preserve">
+    <value>Back to About</value>
+  </data>
+  <data name="LicenseFile" xml:space="preserve">
+    <value>License document</value>
+  </data>
+  <data name="LicenseText" xml:space="preserve">
+    <value>License text</value>
+  </data>
+  <data name="BrowserFailed" xml:space="preserve">
+    <value>Could not open browser</value>
+  </data>
+  <data name="NoticesMissing" xml:space="preserve">
+    <value>Third-party license files could not be found.</value>
+  </data>
+  <data name="NoticesFailed" xml:space="preserve">
+    <value>Could not open third-party licenses</value>
+  </data>
+  <data name="ArchiveMissing" xml:space="preserve">
+    <value>Page not found in the archive.</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>Archive entry not found.</value>
+  </data>
+  <data name="LocalImages" xml:space="preserve">
+    <value>Images in this folder</value>
+  </data>
+  <data name="ArchiveEmpty" xml:space="preserve">
+    <value>{0}: No readable images or PDFs. A password may be required.</value>
+  </data>
+  <data name="BadSize" xml:space="preserve">
+    <value>Invalid page dimensions</value>
+  </data>
+  <data name="BadWebP" xml:space="preserve">
+    <value>Unrecognized WebP image</value>
+  </data>
+  <data name="DecodeWebP" xml:space="preserve">
+    <value>Could not decode WebP image</value>
+  </data>
+  <data name="WheelSaveFailed" xml:space="preserve">
+    <value>Could not save wheel settings: {0}</value>
+  </data>
+  <data name="Locating" xml:space="preserve">
+    <value>Finding page {0}…</value>
+  </data>
+  <data name="LocatingCount" xml:space="preserve">
+    <value>Finding page {0} ({1} indexed)…</value>
+  </data>
+  <data name="NoPages" xml:space="preserve">
+    <value>No readable pages. Check that the files are still in place and the PDFs open without a password.</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>Could not open comic</value>
+  </data>
+  <data name="ProgressFailed" xml:space="preserve">
+    <value>Could not save progress: {0}</value>
+  </data>
+  <data name="BookCount" xml:space="preserve">
+    <value>Comics: {0}</value>
+  </data>
+  <data name="EmptyLibrary" xml:space="preserve">
+    <value>Add a folder of comics to see their covers here.</value>
+  </data>
+  <data name="EmptyReading" xml:space="preserve">
+    <value>No comics in progress.</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>No matching comics.</value>
+  </data>
+  <data name="LoadingVolumes" xml:space="preserve">
+    <value>Loading volumes…</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>Removed “{0}” from the library. Files and progress are preserved.</value>
+  </data>
+  <data name="RemoveFailed" xml:space="preserve">
+    <value>Could not remove folder: {0}</value>
+  </data>
+  <data name="PickFolder" xml:space="preserve">
+    <value>Choose a folder containing comics</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Scanning {0}</value>
+  </data>
+  <data name="SelectVolume" xml:space="preserve">
+    <value>Volumes</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="PageCount" xml:space="preserve">
+    <value>Pages: {0}</value>
+  </data>
+  <data name="Unread" xml:space="preserve">
+    <value>Unread</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>Version {0} · By {1}</value>
+  </data>
+  <data name="NewBadge" xml:space="preserve">
+    <value>About · Update available</value>
+  </data>
+  <data name="UpdateSaveFailed" xml:space="preserve">
+    <value>Could not save update settings.</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>Checking GitHub…</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>Could not check GitHub. Try again later.</value>
+  </data>
+  <data name="CheckSaveFailed" xml:space="preserve">
+    <value>Could not save the update check result.</value>
+  </data>
+  <data name="UpdateFound" xml:space="preserve">
+    <value>Version {0} is available.</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>You have the latest version.</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System default</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Language changes take effect next time you start MicaKoma.</value>
+  </data>
+</root>

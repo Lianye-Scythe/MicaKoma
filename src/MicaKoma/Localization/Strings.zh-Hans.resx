@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shelf" xml:space="preserve">
+    <value>书架</value>
+  </data>
+  <data name="Library" xml:space="preserve">
+    <value>漫画库</value>
+  </data>
+  <data name="AllBooks" xml:space="preserve">
+    <value>全部漫画</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>阅读中</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="RemoveHint" xml:space="preserve">
+    <value>从书库移除文件夹（保留文件和进度）</value>
+  </data>
+  <data name="RemoveNamed" xml:space="preserve">
+    <value>从书库移除 {0}</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>上一级</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜索作品</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>浏览分册</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>正在打开漫画…</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回书架</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>页面适配</value>
+  </data>
+  <data name="FitWidth" xml:space="preserve">
+    <value>适合宽度</value>
+  </data>
+  <data name="FitHeight" xml:space="preserve">
+    <value>适合高度</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>阅读模式</value>
+  </data>
+  <data name="Vertical" xml:space="preserve">
+    <value>连续滚动</value>
+  </data>
+  <data name="Single" xml:space="preserve">
+    <value>单页</value>
+  </data>
+  <data name="Double" xml:space="preserve">
+    <value>双页右翻</value>
+  </data>
+  <data name="Chapters" xml:space="preserve">
+    <value>章节</value>
+  </data>
+  <data name="Prev" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="Jump" xml:space="preserve">
+    <value>跳页</value>
+  </data>
+  <data name="WheelSteps" xml:space="preserve">
+    <value>每页滚轮格数</value>
+  </data>
+  <data name="Zoom" xml:space="preserve">
+    <value>缩放比例</value>
+  </data>
+  <data name="ZoomValue" xml:space="preserve">
+    <value>缩放 {0:P0}</value>
+  </data>
+  <data name="Steps" xml:space="preserve">
+    <value>{0} 格／页</value>
+  </data>
+  <data name="AutoSteps" xml:space="preserve">
+    <value>自动 · {0} 格／页</value>
+  </data>
+  <data name="Skipped" xml:space="preserve">
+    <value>（已跳过 {0} 个无法打开的 PDF）</value>
+  </data>
+  <data name="Indexing" xml:space="preserve">
+    <value> · 正在建立索引</value>
+  </data>
+  <data name="Unreadable" xml:space="preserve">
+    <value>无法读取：{0}</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>关于与更新</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ProjectLicenses" xml:space="preserve">
+    <value>项目与许可证</value>
+  </data>
+  <data name="GitHub" xml:space="preserve">
+    <value>GitHub 项目</value>
+  </data>
+  <data name="Issues" xml:space="preserve">
+    <value>反馈问题</value>
+  </data>
+  <data name="MIT" xml:space="preserve">
+    <value>MIT 许可证</value>
+  </data>
+  <data name="Notices" xml:space="preserve">
+    <value>第三方许可证</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>版本更新</value>
+  </data>
+  <data name="CheckStartup" xml:space="preserve">
+    <value>启动时检查更新</value>
+  </data>
+  <data name="CheckDaily" xml:space="preserve">
+    <value>每天最多自动向 GitHub 查询一次。</value>
+  </data>
+  <data name="CheckNow" xml:space="preserve">
+    <value>立即检查更新</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>前往下载新版</value>
+  </data>
+  <data name="BackAbout" xml:space="preserve">
+    <value>返回关于与更新</value>
+  </data>
+  <data name="LicenseFile" xml:space="preserve">
+    <value>许可证文件</value>
+  </data>
+  <data name="LicenseText" xml:space="preserve">
+    <value>许可证内容</value>
+  </data>
+  <data name="BrowserFailed" xml:space="preserve">
+    <value>无法打开浏览器</value>
+  </data>
+  <data name="NoticesMissing" xml:space="preserve">
+    <value>找不到第三方许可证文件。</value>
+  </data>
+  <data name="NoticesFailed" xml:space="preserve">
+    <value>无法打开第三方许可证</value>
+  </data>
+  <data name="ArchiveMissing" xml:space="preserve">
+    <value>压缩包内找不到此页。</value>
+  </data>
+  <data name="ArchiveEntryMissing" xml:space="preserve">
+    <value>找不到压缩包内页。</value>
+  </data>
+  <data name="LocalImages" xml:space="preserve">
+    <value>本层图片</value>
+  </data>
+  <data name="ArchiveEmpty" xml:space="preserve">
+    <value>{0}：没有可读的图片或 PDF（可能需要密码）。</value>
+  </data>
+  <data name="BadSize" xml:space="preserve">
+    <value>无效的页面尺寸</value>
+  </data>
+  <data name="BadWebP" xml:space="preserve">
+    <value>无法识别 WebP</value>
+  </data>
+  <data name="DecodeWebP" xml:space="preserve">
+    <value>无法解码 WebP</value>
+  </data>
+  <data name="WheelSaveFailed" xml:space="preserve">
+    <value>滚轮设置保存失败：{0}</value>
+  </data>
+  <data name="Locating" xml:space="preserve">
+    <value>正在定位第 {0} 页…</value>
+  </data>
+  <data name="LocatingCount" xml:space="preserve">
+    <value>正在定位第 {0} 页（已索引 {1} 页）…</value>
+  </data>
+  <data name="NoPages" xml:space="preserve">
+    <value>找不到可读页面。请确认文件仍在原处，且 PDF 可以免密码打开。</value>
+  </data>
+  <data name="OpenFailed" xml:space="preserve">
+    <value>无法打开漫画</value>
+  </data>
+  <data name="ProgressFailed" xml:space="preserve">
+    <value>进度保存失败：{0}</value>
+  </data>
+  <data name="BookCount" xml:space="preserve">
+    <value>{0} 部作品</value>
+  </data>
+  <data name="EmptyLibrary" xml:space="preserve">
+    <value>添加存放漫画的文件夹，封面就会出现在这里。</value>
+  </data>
+  <data name="EmptyReading" xml:space="preserve">
+    <value>目前没有读到一半的漫画。</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>找不到符合条件的作品。</value>
+  </data>
+  <data name="LoadingVolumes" xml:space="preserve">
+    <value>正在读取分册…</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>已从书库移除“{0}”，保留原始文件与阅读进度。</value>
+  </data>
+  <data name="RemoveFailed" xml:space="preserve">
+    <value>移除失败：{0}</value>
+  </data>
+  <data name="PickFolder" xml:space="preserve">
+    <value>选择存放多部漫画的根文件夹</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>正在扫描　{0}</value>
+  </data>
+  <data name="SelectVolume" xml:space="preserve">
+    <value>选册</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>第 {0} 页</value>
+  </data>
+  <data name="PageCount" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Unread" xml:space="preserve">
+    <value>未读</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>版本 {0}　·　作者 {1}</value>
+  </data>
+  <data name="NewBadge" xml:space="preserve">
+    <value>关于与更新　·　有新版</value>
+  </data>
+  <data name="UpdateSaveFailed" xml:space="preserve">
+    <value>无法保存更新设置。</value>
+  </data>
+  <data name="Checking" xml:space="preserve">
+    <value>正在向 GitHub 查询…</value>
+  </data>
+  <data name="CheckFailed" xml:space="preserve">
+    <value>无法获取 GitHub 版本信息，请稍后再试。</value>
+  </data>
+  <data name="CheckSaveFailed" xml:space="preserve">
+    <value>无法保存更新检查信息。</value>
+  </data>
+  <data name="UpdateFound" xml:space="preserve">
+    <value>有新版本 {0} 可供下载。</value>
+  </data>
+  <data name="Latest" xml:space="preserve">
+    <value>目前已是最新版本。</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language / 语言</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>下次启动时应用语言设置。</value>
+  </data>
+</root>

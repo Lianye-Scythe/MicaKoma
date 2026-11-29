@@ -28,7 +28,7 @@ internal static class MixedVolumes
         var library = new LibraryViewModel(store);
         await library.ScanAsync([root]);
         var parent = library.Rows.Single().Single();
-        if (!parent.HasParts || !parent.ChooseVolume || parent.PartsLabel != "選冊")
+        if (!parent.HasParts || !parent.ChooseVolume || parent.PartsLabel != MicaKoma.Localization.Strings.Get("SelectVolume"))
             throw new InvalidOperationException("Missing volume chooser");
         if (await library.ResolveCoverAsync(parent, default) != null || !library.InParts)
             throw new InvalidOperationException("First open should show volumes");

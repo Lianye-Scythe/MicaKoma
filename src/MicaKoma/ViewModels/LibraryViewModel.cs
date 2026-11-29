@@ -11,6 +11,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
 {
     public sealed record RootFolder(string Path)
     {
+        public string RemoveLabel => Strings.Format("RemoveNamed", Name);
         public string Name => new DirectoryInfo(Path).Name;
     }
     private readonly LibraryStore store;
@@ -27,7 +28,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
     [ObservableProperty] private ObservableCollection<RootFolder> roots = [];
     [ObservableProperty] private List<Book[]> rows = [];
     [ObservableProperty] private string search = "";
-    [ObservableProperty] private string heading = "全部漫畫";
+    [ObservableProperty] private string heading = Strings.Get("AllBooks");
     [ObservableProperty] private string countLabel = "";
     [ObservableProperty] private string emptyLabel = "";
     [ObservableProperty] private string activity = "";
@@ -48,9 +49,9 @@ internal sealed partial class LibraryViewModel : ObservableObject
             && (parts != null || !ongoing || b.Progress > 0 && (b.Total == 0 || b.Progress < b.Total))
             && b.Title.Contains(Search.Trim(), StringComparison.CurrentCultureIgnoreCase)).ToList();
         Rows = result.Chunk(columns).ToList();
-        CountLabel = $"{result.Count} 部作品";
-        EmptyLabel = result.Count > 0 ? "" : books.Count == 0 ? "加入存放漫畫的資料夾，封面就會出現在這裡。" :
-            ongoing && Search.Length == 0 ? "目前沒有讀到一半的漫畫。" : "找不到符合條件的作品。";
+        CountLabel = Strings.Format("BookCount", result.Count);
+        EmptyLabel = result.Count > 0 ? "" : books.Count == 0 ? Strings.Get("EmptyLibrary") :
+            ongoing && Search.Length == 0 ? Strings.Get("EmptyReading") : Strings.Get("NoMatches");
     }
     [RelayCommand] private void ShowAll() => Filter(null, false);
     [RelayCommand] private void ShowOngoing() => Filter(null, true);
@@ -63,7 +64,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
         OnPropertyChanged(nameof(InParts));
         rootFilter = root;
         ongoing = reading;
-        Heading = root == null ? reading ? "閱讀中" : "全部漫畫" : new DirectoryInfo(root).Name;
+        Heading = root == null ? reading ? Strings.Get("Reading") : Strings.Get("AllBooks") : new DirectoryInfo(root).Name;
         Refresh();
     }
     [RelayCommand]
@@ -85,7 +86,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
         if (!book.HasParts) return;
         int version = ++navigationVersion;
         Busy = true;
-        Activity = "正在讀取分冊…";
+        Activity = Strings.Get("LoadingVolumes");
         try
         {
             var children = await Task.Run(() =>
@@ -106,7 +107,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
         catch (Exception e) when (PageLoader.IsMediaError(e) || e is Microsoft.Data.Sqlite.SqliteException)
         { Activity = e.Message; }
         catch (OperationCanceledException) { }
-        finally { Busy = false; if (Activity == "正在讀取分冊…") Activity = ""; }
+        finally { Busy = false; if (Activity == Strings.Get("LoadingVolumes")) Activity = ""; }
     }
     public async Task<Book?> ResolveCoverAsync(Book book, CancellationToken token)
     {
@@ -124,7 +125,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
                 : pdf ? StringComparer.OrdinalIgnoreCase.Equals(file, path)
                 : file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToArray();
             if (sources.Length == 0) return null;
-            var part = new Book { Root = book.Key, Key = path, Title = local ? "本層圖片" : Path.GetFileName(path),
+            var part = new Book { Root = book.Key, Key = path, Title = local ? Strings.Get("LocalImages") : Path.GetFileName(path),
                 Sources = sources, LocalImages = local, Total = sources.Any(ComicPage.IsPdf) ? 0 : sources.Length };
             if (part.ChooseVolume) return null;
             store.RestoreProgress([part]);
@@ -155,9 +156,9 @@ internal sealed partial class LibraryViewModel : ObservableObject
             if (paths.Equals(rootFilter, folder.Path) || trail.Any(entry => paths.Equals(entry.Parent.Root, folder.Path)))
                 Filter(null, false);
             else Refresh();
-            Activity = $"已從書庫移除「{folder.Name}」，保留原始檔案與閱讀進度。";
+            Activity = Strings.Format("Removed", folder.Name);
         }
-        catch (Microsoft.Data.Sqlite.SqliteException ex) { Activity = $"移除失敗：{ex.Message}"; }
+        catch (Microsoft.Data.Sqlite.SqliteException ex) { Activity = Strings.Format("RemoveFailed", ex.Message); }
         catch (OperationCanceledException) { }
         finally { Busy = false; }
     }
@@ -166,7 +167,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(Available))]
     private async Task AddAsync()
     {
-        var dialog = new OpenFolderDialog { Title = "選取存放多部漫畫的根資料夾", Multiselect = true };
+        var dialog = new OpenFolderDialog { Title = Strings.Get("PickFolder"), Multiselect = true };
         if (dialog.ShowDialog() == true) await ScanAsync(dialog.FolderNames);
     }
     [RelayCommand(CanExecute = nameof(Available))]
@@ -179,7 +180,7 @@ internal sealed partial class LibraryViewModel : ObservableObject
         {
             foreach (var root in folders)
             {
-                Activity = $"正在掃描　{root}";
+                Activity = Strings.Format("Scanning", root);
                 try
                 {
                     await Task.Run(() =>

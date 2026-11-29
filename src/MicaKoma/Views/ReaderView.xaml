@@ -1,5 +1,5 @@
 <UserControl x:Class="MicaKoma.Views.ReaderView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:l="clr-namespace:MicaKoma.Localization" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:local="clr-namespace:MicaKoma.Views" Focusable="True" Background="#0D0D0D" PreviewMouseWheel="Wheel" MouseMove="ReaderMouseMove">
   <Grid>
     <ScrollViewer x:Name="Scroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" UseLayoutRounding="False" SnapsToDevicePixels="False"
@@ -10,29 +10,29 @@
     </ScrollViewer>
     <Border x:Name="TopBar" Margin="12" Padding="9,5" VerticalAlignment="Top" CornerRadius="6" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
       <DockPanel>
-        <ui:Button DockPanel.Dock="Left" Content="書架" Icon="{ui:SymbolIcon ArrowLeft24}" Click="BackClick"/>
-        <ui:Button DockPanel.Dock="Right" Content="全螢幕" Click="FullClick"/>
-        <ComboBox x:Name="Fit" DockPanel.Dock="Right" SelectedIndex="1" SelectionChanged="FitChanged" Margin="8,0,0,0" MinWidth="108" AutomationProperties.Name="頁面適配">
-          <ComboBoxItem Content="適合寬度"/><ComboBoxItem Content="整頁高度"/>
+        <ui:Button DockPanel.Dock="Left" Content="{l:Loc Shelf}" Icon="{ui:SymbolIcon ArrowLeft24}" Click="BackClick"/>
+        <ui:Button DockPanel.Dock="Right" Content="{l:Loc Full}" Click="FullClick"/>
+        <ComboBox x:Name="Fit" DockPanel.Dock="Right" SelectedIndex="1" SelectionChanged="FitChanged" Margin="8,0,0,0" MinWidth="108" AutomationProperties.Name="{l:Loc Fit}">
+          <ComboBoxItem Content="{l:Loc FitWidth}"/><ComboBoxItem Content="{l:Loc FitHeight}"/>
         </ComboBox>
-        <ComboBox x:Name="Mode" DockPanel.Dock="Right" SelectedIndex="0" SelectionChanged="ModeChanged" Margin="8,0" MinWidth="110" AutomationProperties.Name="閱讀模式">
-          <ComboBoxItem Content="瀑布流"/><ComboBoxItem Content="單頁"/><ComboBoxItem Content="雙頁右翻"/>
+        <ComboBox x:Name="Mode" DockPanel.Dock="Right" SelectedIndex="0" SelectionChanged="ModeChanged" Margin="8,0" MinWidth="110" AutomationProperties.Name="{l:Loc Mode}">
+          <ComboBoxItem Content="{l:Loc Vertical}"/><ComboBoxItem Content="{l:Loc Single}"/><ComboBoxItem Content="{l:Loc Double}"/>
         </ComboBox>
-        <ComboBox x:Name="Chapters" DockPanel.Dock="Right" MinWidth="104" MaxWidth="190" SelectionChanged="ChapterChanged" DisplayMemberPath="Name" AutomationProperties.Name="章節"/>
+        <ComboBox x:Name="Chapters" DockPanel.Dock="Right" MinWidth="104" MaxWidth="190" SelectionChanged="ChapterChanged" DisplayMemberPath="Name" AutomationProperties.Name="{l:Loc Chapters}"/>
         <TextBlock x:Name="BookTitle" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
       </DockPanel>
     </Border>
     <Border x:Name="BottomBar" Margin="12" Padding="10,6" VerticalAlignment="Bottom" CornerRadius="6" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}">
       <Grid>
         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="100"/></Grid.ColumnDefinitions>
-        <ui:Button Content="上一頁" Click="Previous"/>
+        <ui:Button Content="{l:Loc Prev}" Click="Previous"/>
         <TextBlock x:Name="PageNumber" Grid.Column="1" VerticalAlignment="Center" Margin="10,0" MinWidth="54"/>
-        <Slider x:Name="PageSlider" Grid.Column="2" Minimum="1" Maximum="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ValueChanged="Jump" VerticalAlignment="Center" AutomationProperties.Name="跳頁"/>
-        <ui:Button Grid.Column="3" Margin="8,0,0,0" Content="下一頁" Click="Next"/>
+        <Slider x:Name="PageSlider" Grid.Column="2" Minimum="1" Maximum="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" ValueChanged="Jump" VerticalAlignment="Center" AutomationProperties.Name="{l:Loc Jump}"/>
+        <ui:Button Grid.Column="3" Margin="8,0,0,0" Content="{l:Loc Next}" Click="Next"/>
         <ComboBox x:Name="WheelSteps" Grid.Column="4" Margin="8,0,0,0" VerticalAlignment="Center"
-            ToolTip="每頁滾輪格數" AutomationProperties.Name="每頁滾輪格數" SelectionChanged="WheelStepsChanged"/>
-        <TextBlock Grid.Column="5" x:Name="WidthLabel" Text="縮放 100%" VerticalAlignment="Center" Margin="14,0,8,0"/>
-        <Slider Grid.Column="6" x:Name="Zoom" Minimum="20" Maximum="400" Value="100" ValueChanged="ZoomChanged" VerticalAlignment="Center" AutomationProperties.Name="縮放比例"/>
+            ToolTip="{l:Loc WheelSteps}" AutomationProperties.Name="{l:Loc WheelSteps}" SelectionChanged="WheelStepsChanged"/>
+        <TextBlock Grid.Column="5" x:Name="WidthLabel" Text="" VerticalAlignment="Center" Margin="14,0,8,0"/>
+        <Slider Grid.Column="6" x:Name="Zoom" Minimum="20" Maximum="400" Value="100" ValueChanged="ZoomChanged" VerticalAlignment="Center" AutomationProperties.Name="{l:Loc Zoom}"/>
       </Grid>
     </Border>
   </Grid>

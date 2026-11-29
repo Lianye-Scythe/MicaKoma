@@ -136,7 +136,7 @@ internal static class ComicArchives
         {
             token.ThrowIfCancellationRequested();
             var index = GetIndex(container, token);
-            if (!index.Entries.TryGetValue(path, out var item)) throw new FileNotFoundException("壓縮檔內找不到此頁。", path);
+            if (!index.Entries.TryGetValue(path, out var item)) throw new FileNotFoundException(Strings.Get("ArchiveMissing"), path);
             if (!pages.TryGetValue(path, out var page))
             {
                 string temp = Path.Combine(Path.GetTempPath(), "micakoma-" + Guid.NewGuid().ToString("N"));
@@ -182,7 +182,7 @@ internal static class ComicArchives
             Copy(input, target, token);
             return;
         }
-        throw new InvalidDataException("找不到壓縮檔內頁。");
+        throw new InvalidDataException(Strings.Get("ArchiveEntryMissing"));
     }
 
     private static void Copy(Stream input, Stream output, CancellationToken token)

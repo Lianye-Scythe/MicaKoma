@@ -57,7 +57,7 @@ public partial class ReaderView : UserControl
         InitializeComponent();
         precisionIdle.Tick += (_, _) => EndPrecision();
         WheelSteps.Items.Add(new ComboBoxItem());
-        for (int n = 1; n <= 12; n++) WheelSteps.Items.Add($"{n} 格／頁");
+        for (int n = 1; n <= 12; n++) WheelSteps.Items.Add(Strings.Format("Steps", n));
         WheelSteps.SelectedIndex = 0;
         UpdateWheelLabel();
         Chapters.ItemsSource = chapters;
@@ -90,7 +90,7 @@ public partial class ReaderView : UserControl
             starts.Append(BaseHeight(page) + 2);
         }
         complete = done;
-        BookTitle.Text = title + (skipped > 0 ? $"（略過 {skipped} 份無法開啟的 PDF）" : "") + (done ? "" : " · 編目中");
+        BookTitle.Text = title + (skipped > 0 ? Strings.Format("Skipped", skipped) : "") + (done ? "" : Strings.Get("Indexing"));
         updating = true;
         PageSlider.Maximum = Math.Max(1, pages.Count);
         updating = false;
@@ -313,7 +313,7 @@ public partial class ReaderView : UserControl
     private void ShowError(ComicPage p, Slot slot, CancellationToken token)
     {
         if (token.IsCancellationRequested || slot.Error != null) return;
-        slot.Error = new TextBlock { Text = $"無法讀取：{Path.GetFileName(p.Path)}", Foreground = Brushes.White };
+        slot.Error = new TextBlock { Text = Strings.Format("Unreadable", Path.GetFileName(p.Path)), Foreground = Brushes.White };
         Canvas.SetLeft(slot.Error, Canvas.GetLeft(slot.Image)); Canvas.SetTop(slot.Error, Canvas.GetTop(slot.Image));
         Paper.Children.Add(slot.Error);
     }
@@ -363,7 +363,7 @@ public partial class ReaderView : UserControl
     private void ShowScale()
     {
         updating = true; Zoom.Value = scale * 100; updating = false;
-        WidthLabel.Text = $"縮放 {scale:P0}";
+        WidthLabel.Text = Strings.Format("ZoomValue", scale);
     }
     private void ZoomChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
@@ -472,7 +472,7 @@ public partial class ReaderView : UserControl
     private void UpdateWheelLabel()
     {
         if (WheelSteps?.Items.Count > 0 && WheelSteps.Items[0] is ComboBoxItem auto)
-            auto.Content = $"自動 · {AutoSteps} 格／頁";
+            auto.Content = Strings.Format("AutoSteps", AutoSteps);
     }
     private void WheelStepsChanged(object sender, SelectionChangedEventArgs e)
     {

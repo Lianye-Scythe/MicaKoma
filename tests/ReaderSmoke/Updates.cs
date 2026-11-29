@@ -37,7 +37,7 @@ internal static class Updates
         if (restarted.Available || handler.Calls != 2) throw new InvalidOperationException("Manual refresh");
         handler.Code = HttpStatusCode.ServiceUnavailable;
         await restarted.CheckAsync();
-        if (restarted.Checking || !restarted.Status.Contains("稍後再試")) throw new InvalidOperationException("Offline status");
+        if (restarted.Checking || restarted.Status != MicaKoma.Localization.Strings.Get("CheckFailed")) throw new InvalidOperationException("Offline status");
         Console.WriteLine("Passed: update opt-in, daily limit, restart, manual check and service failure.");
     }
 }

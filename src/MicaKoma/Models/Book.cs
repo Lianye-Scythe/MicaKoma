@@ -18,7 +18,7 @@ public sealed partial class Book : ObservableObject
     public bool HasParts => Layout != PartLayout.Single;
     public bool ChooseVolume => Layout == PartLayout.Mixed;
 
-    public string? PartsLabel => ChooseVolume ? "選冊" : null;
+    public string? PartsLabel => ChooseVolume ? Strings.Get("SelectVolume") : null;
 
     private PartLayout InspectSources()
     {
@@ -41,8 +41,8 @@ public sealed partial class Book : ObservableObject
     }
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Status))] private int progress;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Status))] private int total;
-    public string Status => Progress > 0 ? Total > 0 ? $"{Progress} / {Total}" : $"第 {Progress} 頁" :
-        Total > 0 ? $"{Total} 頁" : Sources.Length == 1 && ComicPage.IsPdf(Sources[0]) ? "PDF" : "未讀";
+    public string Status => Progress > 0 ? Total > 0 ? $"{Progress} / {Total}" : Strings.Format("Page", Progress) :
+        Total > 0 ? Strings.Format("PageCount", Total) : Sources.Length == 1 && ComicPage.IsPdf(Sources[0]) ? "PDF" : Strings.Get("Unread");
 }
 
 public sealed record ComicPage(string Path, int Index, double Width, double Height, string Chapter)

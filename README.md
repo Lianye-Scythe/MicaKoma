@@ -1,5 +1,7 @@
 # <img src="docs/images/readme-portrait-cropped.png" width="42" height="40" alt=""> MicaKoma
 
+[繁體中文](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
 Windows 11 x64 的本機漫畫閱讀器。把存放漫畫的上層資料夾加入書庫，點封面就能從上次的位置繼續讀。圖片、分冊與 PDF 可以留在原來的目錄裡。
 
 **[下載 Windows x64 可攜版](https://github.com/Lianye-Scythe/MicaKoma/releases/latest)** · [使用手冊](SPEC.md) · [回報問題](https://github.com/Lianye-Scythe/MicaKoma/issues/new/choose)
@@ -59,7 +61,7 @@ dotnet publish src/MicaKoma/MicaKoma.csproj -c Release -p:PublishProfile=Portabl
 
 ## 關於與更新
 
-書架左下角可查看版本、作者、GitHub 專案與離線授權文件。按「立即檢查更新」查詢最新正式版，也可開啟「啟動時檢查更新」。啟動檢查預設關閉，開啟後每天最多自動查詢一次，找到新版時會在側欄提示。
+介面預設跟隨系統語言。要切換，請在書架左下角「關於與更新」的 **Language / 語言** 選擇語言，下次啟動時生效。這裡也可查看版本、作者、GitHub 專案與離線授權文件。按「立即檢查更新」查詢最新正式版，也可開啟「啟動時檢查更新」。啟動檢查預設關閉，開啟後每天最多自動查詢一次，找到新版時會在側欄提示。
 
 ## 授權
 

@@ -37,7 +37,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         Reader.WheelSettingChanged += value =>
         {
             try { store.SaveWheelSteps(value); }
-            catch (Microsoft.Data.Sqlite.SqliteException ex) { library.Activity = $"滾輪設定儲存失敗：{ex.Message}"; }
+            catch (Microsoft.Data.Sqlite.SqliteException ex) { library.Activity = Strings.Format("WheelSaveFailed", ex.Message); }
         };
         Reader.Back += Back;
         Reader.FullScreen += ToggleFull;
@@ -60,7 +60,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         using var cts = new CancellationTokenSource();
         opening = cts;
         Opening.Visibility = Visibility.Visible;
-        OpeningText.Text = book.Progress > 1 ? $"正在定位第 {book.Progress} 頁…" : "正在開啟漫畫…";
+        OpeningText.Text = book.Progress > 1 ? Strings.Format("Locating", book.Progress) : Strings.Get("Opening");
         List<ComicPage> initial = [];
         bool shown = false;
         try
@@ -79,7 +79,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                         initial.AddRange(batch);
                         if (!done && initial.Count < Math.Max(1, book.Progress))
                         {
-                            OpeningText.Text = $"正在定位第 {book.Progress} 頁（已編目 {initial.Count} 頁）…";
+                            OpeningText.Text = Strings.Format("LocatingCount", book.Progress, initial.Count);
                             return;
                         }
                         if (initial.Count == 0) return;
@@ -99,13 +99,13 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                         if (done) total = Reader.PageCount;
                     }
                 }, DispatcherPriority.Background, cts.Token)), cts.Token);
-            if (!shown && !cts.IsCancellationRequested) throw new InvalidDataException("找不到可讀頁面。請確認檔案仍在原處，且 PDF 可以免密碼開啟。");
+            if (!shown && !cts.IsCancellationRequested) throw new InvalidDataException(Strings.Get("NoPages"));
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (PageLoader.IsMediaError(ex) || ex is Microsoft.Data.Sqlite.SqliteException)
         {
             if (cts.IsCancellationRequested) return;
-            MessageBox.Show(this, ex.Message, "無法開啟漫畫", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, ex.Message, Strings.Get("OpenFailed"), MessageBoxButton.OK, MessageBoxImage.Information);
             Back();
         }
         finally
@@ -132,7 +132,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         }
         catch (Microsoft.Data.Sqlite.SqliteException ex)
         {
-            if (pendingSave == write) library.Activity = $"進度儲存失敗：{ex.Message}";
+            if (pendingSave == write) library.Activity = Strings.Format("ProgressFailed", ex.Message);
         }
     }
 
@@ -150,7 +150,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             active.Total = total;
             active.Progress = Reader.ProgressPage;
         }
-        catch (Microsoft.Data.Sqlite.SqliteException ex) { library.Activity = $"進度儲存失敗：{ex.Message}"; }
+        catch (Microsoft.Data.Sqlite.SqliteException ex) { library.Activity = Strings.Format("ProgressFailed", ex.Message); }
     }
     private void Back()
     {

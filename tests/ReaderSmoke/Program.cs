@@ -11,6 +11,8 @@ internal static class Program
     [STAThread]
     private static int Main()
     {
+        var fixture = Directory.CreateTempSubdirectory("micakoma-test-");
+        Environment.SetEnvironmentVariable("MICAKOMA_DATA_DIR", Path.Combine(fixture.FullName, "state"));
         var app = new Application();
         var reader = new ReaderView { Width = 400, Height = 560 };
         var window = new Window
@@ -19,8 +21,6 @@ internal static class Program
             Left = -32000, WindowStartupLocation = WindowStartupLocation.Manual,
             ShowInTaskbar = false, ShowActivated = false
         };
-        var fixture = Directory.CreateTempSubdirectory("micakoma-test-");
-        Environment.SetEnvironmentVariable("MICAKOMA_DATA_DIR", Path.Combine(fixture.FullName, "state"));
         int result = 0;
         window.Loaded += async (_, _) =>
         {
@@ -31,6 +31,7 @@ internal static class Program
                 png.Frames.Add(BitmapFrame.Create(BitmapSource.Create(4, 8, 96, 96,
                     PixelFormats.Bgra32, null, new byte[128], 16)));
                 using (var file = File.Create(path)) png.Save(file);
+                Languages.Verify();
                 await ArchiveBooks.Verify(fixture.FullName, path);
                 await Updates.Verify();
                 await MixedVolumes.Verify(fixture.FullName, path);
